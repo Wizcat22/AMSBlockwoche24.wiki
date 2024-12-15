@@ -60,8 +60,8 @@ Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt 
 \
 Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
 ```cpp
-while(&& ros::ok() && (std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE))){
-        while(std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE) && ros::ok()){
+while(ros::ok() && (std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE))){
+        while(ros::ok() && std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE)){
             correct_attitude(pub);
         }
         while(std::fabs(current_dist) > DIST_TO_BARREL_M && ros::ok()){
@@ -72,3 +72,5 @@ while(&& ros::ok() && (std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(s
         }
     }
 ```
+Diese wird durchgeführt, solange die aktuelle Distanz größer als die Zieldistanz ist oder die Ausrichtung zum Ziel noch einen Toleranzwert überschreitet.
+Die verschachtelten `while`-Schleifen korrigieren mit der Prozedur `correct_attitude` und `move_to_barrel` zunächst die Ausrichtung vom EduRob zum Ziel und bewegen den Roboter mit dem Greifer gewandt zum Barrel. Sollte sich während der Anfahrt die Orientierung wieder verschlechtern, wird aus der zweiten inneren Schleife ausgebrochen und die Orientierung korrigiert.
