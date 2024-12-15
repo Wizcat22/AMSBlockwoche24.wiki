@@ -1,5 +1,5 @@
 ---
-title: Navigation Path Planning
+# Navigation Path Planning
 ---
 **Teammitglieder:**
 
