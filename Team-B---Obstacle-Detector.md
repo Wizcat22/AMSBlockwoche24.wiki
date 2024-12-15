@@ -1,17 +1,14 @@
----
-title: Team B - Obstacle Detector
----
 # Objekterkennung mit ROS CPP
 
 ## Teammitglieder
 
 - Hanna Langenberg  
 - Dominik Elfenkämper  
-- Mohamed Chamharouch Aukili
+- Mohamed Chamharouch Aukili  
 
 ## Zielsetzung
 
-Das Ziel des Arbeitspakets für das Team B im Rahmen des CRNB-Projekts in der Rettungsrobotik im Modul AMS (Autonome Mobile Systeme) der Blockwoche 2 im Wintersemester 2024/2025 bestand in der Entwicklung einer Objekterkennung. Diese sollte dem Roboter ermöglichen, ein Fass mit Gefahrengut zuverlässig zu identifizieren, zu lokalisieren und zum Ausgangspunkt zurückzubringen. Im Rahmen der Erkundung (Team A1 – Exploration) ist es das Ziel, das Gefahrengut zu detektieren (Team B - Obstacle Detector), um nach Abschluss der Erkundung zu dessen Position navigieren (Team A2 – Navigation) zu können. Der installierte Greifer (Team C – Grabber) im EduRob dient dem Zweck, das Fass zu greifen und in eine nicht-kritische Position (Startpunkt) zu transportieren.
+Das Ziel des Arbeitspakets für das Team B im Rahmen des CRNB-Projekts in der Rettungsrobotik im Modul AMS (Autonome Mobile Systeme) der Blockwoche 2 im Wintersemester 2024/2025 bestand aus der Entwicklung einer Objekterkennung. Diese sollte es dem Roboter ermöglichen, ein Fass mit Gefahrengut zuverlässig zu identifizieren, zu lokalisieren und zum Ausgangspunkt zurückzubringen. Im Rahmen der Erkundung (*Team A1 – Exploration*) ist es das Ziel, das Gefahrengut zu detektieren (*Team B - Obstacle Detector*), um nach Abschluss der Erkundung zu dessen Position navigieren (*Team A2 – Navigation*) zu können. Der installierte Greifer (*Team C – Grabber*) am EduRob dient dem Zweck das Fass zu greifen und in eine nicht-kritische Position (Startpunkt) zu transportieren.
 
 ---
 
@@ -19,12 +16,12 @@ Das Ziel des Arbeitspakets für das Team B im Rahmen des CRNB-Projekts in der Re
 
 ### Recherche und Auswahl eines geeigneten ROS-Objekterkennungsprojekts
 
-Nach einer Analyse möglicher Ansätze haben wir uns für den Open-Source-ROS-Projekt **obstacle_detector** von Mateusz Przybyla entschieden ([GitHub-Link](https://github.com/tysik/obstacle_detector)). Dieser Repository wurde ursprünglich für die Erkennung zylindrischer und kreisförmiger Hindernisse mittels zweier Laserscanner (vorne und hinten) entwickelt.
+Nach einer Analyse möglicher Ansätze haben wir uns für das Open-Source-ROS-Projekt **obstacle_detector** von Mateusz Przybyla entschieden ([GitHub-Link](https://github.com/tysik/obstacle_detector)). Diese Repository wurde ursprünglich für die Erkennung zylindrischer Hindernisse mittels zweier Laserscanner (vorne und hinten) entwickelt.
 
-Das Projekt umfasst folgende 4 Komponenten bzw. Nodes:
-1. **Scan Merger:** Zusammenführung der Daten mehrerer Laserscanner.  
+Das Projekt umfasst die folgenden 4 Komponenten bzw. Nodes:
+1. **Scans Merger:** Zusammenführung der Daten der beiden Laserscanner.  
 2. **Obstacle Extractor:** Analyse der Laserdaten zur Identifikation von Hindernissen.  
-3. **Obstacle Tracker:** Verfolgung erkannter Hindernisse.  
+3. **Obstacle Tracker:** Verfolgung der erkannten Hindernisse.  
 4. **Obstacle Publisher:** Veröffentlichung von virtuellen Hindernissen zu Testzwecken.  
 
 ---
@@ -35,11 +32,10 @@ Das Projekt umfasst folgende 4 Komponenten bzw. Nodes:
 
 1. **Einsatz eines einzigen Laserscanners:**  
    - **Korrektur:** Ursprünglich war der Node `scans_merger` für zwei Laserscanner konzipiert. Wir mussten daher einen der beiden Topic-Namen anpassen. Der `scans_merger`-Node bleibt aktiv, aber wir haben ihn so modifiziert, dass das Topic `scan` statt `front_scan` abonniert wird. Der `rear_scan` wird nicht genutzt.
-
 2. **Falsch erkannte Hindernisse:**  
-   - Ecken und dünne Wände wurden aufgrund von Rauschen und schlechter Sensorgenauigkeit als Hindernisse markiert. Dies erforderte eine Anpassung der Parameter für die Hindernisgröße:
-     - Einführung eines minimalen Radius-Parameters (`p_min_circle_radius_`), um kleine Objekte auszuschließen.
-     - Fine-Tuning des maximalen Radius-Parameters (`p_max_circle_radius_`).
+   - Ecken und dünne Wände wurden aufgrund von Rauschen und schlechter Sensor-Genauigkeit als Hindernisse markiert. Dies erforderte eine Anpassung der Parameter für die Hindernisgröße:
+     - Einführung eines minimalen Radius-Parameters `p_min_circle_radius_`, um kleine Objekte auszuschließen.
+     - Fine-Tuning des maximalen Radius-Parameters `p_max_circle_radius_`.
 
 3. **Transformation der Positionsdaten:**  
    - Die Berechnung globaler Koordinaten war sehr rechenintensiv. Dies führte zu Verzögerungen in der Objekterkennung, weshalb wir alternative Ansätze zur effizienteren Datenverarbeitung untersuchten.
@@ -49,9 +45,9 @@ Das Projekt umfasst folgende 4 Komponenten bzw. Nodes:
 
 ---
 
-## Implementierung der Objekterkennung
+### Implementierung der Objekterkennung
 
-### **Scans Merger**
+#### **Scans Merger**
 
 **Dateien:** `scans_merger.h` & `scans_merger.cpp`
 
@@ -72,7 +68,7 @@ Der `rear_scan_sub_` wird nicht genutzt. Die Klasse `ScansMerger` bleibt somit a
 
 ---
 
-### **Obstacle Extractor**
+#### **Obstacle Extractor**
 
 **Dateien:** `obstacle_extractor.h` & `obstacle_extractor.cpp`
 
@@ -89,33 +85,42 @@ Die Komponente wertet die Laserscannerdaten aus und identifiziert Hindernispunkt
 if (circle.radius > p_min_circle_radius_ && circle.radius < p_max_circle_radius_) { ... }
 ```
 
-Durch die Einführung von `p_min_circle_radius_` werden kleinere Objekte gefiltert, was die Detektion robuster macht. Diese Anpassungen ermöglichen eine zuverlässigere Identifikation des Zielobjekts, indem unerwünschte Objekte ausgefiltert und die Position des Zieles konsistent erfasst wird.
+Durch die Einführung von `p_min_circle_radius_` werden kleinere Objekte gefiltert, was die Detektion robuster macht. Diese Anpassungen ermöglichen eine zuverlässigere Identifikation des Zielobjekts, indem unerwünschte Objekte rausgefiltert und die Position des Ziels konsistent erfasst wird.
 
 ---
 
-### **Tracked Obstacle (tracked_obstacle.h)**
+#### **Tracked Obstacle (tracked_obstacle.h)**
 
 **Dateien:** `tracked_obstacle.h`
 
-Alle Hindernisse werden als Instanzen der Klasse `TrackedObstacle` erstellt, welche relevante Informationen speichert und mit `updateState` aktualisiert.
-
-- **Speicherverhalten:**
-  - Hindernisse bleiben nur im Sichtfeld des Lasers gespeichert.
-  - Nach fünf Sekunden im Sichtbereich wird `is_persistent_` auf `true` gesetzt, wodurch das Hindernis dauerhaft verfolgt wird, auch wenn es aus dem Sichtfeld verschwindet.
-  
-- **Positionsdaten:**
-  - **Relative Position:** Gespeichert in `local_coordinates: PointStamped` und bei jeder Aktualisierung angepasst.
-  - **Globale Position:** Beim ersten Erkennen in `map_coordinates: PointStamped` gespeichert und beibehalten für die Zielverfolgung außerhalb des Sichtbereichs.
+Jedes Hindernis wird als Instanz der Klasse `TrackedObstacle` erstellt, welche relevante Informationen, wie die Position und die Zeit, wie lange das Objekt sichtbar war, speichert und mit `updateState` aktualisiert. 
 
 - **Zeit im Sichtbereich:**
   - Gespeichert in `seen_time: Time`.
-  - Bei erneutem Erscheinen wird die Zeit hochgerechnet, wodurch das Zielobjekt durchgehend die höchste `seen_time` erhält und somit zuverlässig erkannt wird.
+  - Beim ersten Sichtkontakt beginnt das Programm die `seen_time` für das Hindernis hochzuzählen.
+  - Verlässt das Hindernis den Sichtbereich, wird das Messen der Zeit gestoppt.
+  - Bei erneuter Sichtbarkeit wird die Zeit weiter hochgerechnet.
+  - Dadurch erhält das Zielobjekt durchgehend die höchste `seen_time` und wird somit zuverlässig erkannt.
+  - Zudem werden so Hindernisse erkannt, die konstant vorhanden sind. Überschreitet die `seen_time` fünf Sekunden, so wird das Hindernis auf `is_persistent_ = True` gesetzt.
+
+- **Speicherverhalten:** 
+  - Hindernisse, die nicht persistent sind, bleiben nur gespeichert, solange sie im Sichtfeld des Lasers sind.
+  - Persistente Hindernisse sind fest gespeichert. Sie werden dauerhaft verfolgt auch, wenn sie aus dem Sichtfeld verschwinden.
+  
+- **Positionsdaten:**
+  - **Relative Position:** Werden in `local_coordinates: PointStamped` gespeichert und bei jeder Aktualisierung angepasst.
+  - **Globale Position:** Beim ersten Erkennen in `map_coordinates: PointStamped` gespeichert und beibehalten für die Zielverfolgung außerhalb des Sichtbereichs.
+
+**Wofür wird die Zeit im Sichtbereich benötigt?**\
+Für die Erkennung der zylindrischen Hindernisse ist in der herangezogenen Repository der [Satz des Heron](https://en.wikipedia.org/wiki/Heron%27s_formula) implementiert. Dieser Satz ist eine Spezialform des [Sehnenvierecks](https://de.wikipedia.org/wiki/Sehnenviereck). Die Definition sagt aus, dass die Eckpunkte des Sehnenvierecks alle auf dem Umkreis dieses Vierecks liegen.\
+Bild zur Veranschaulichung des Sehnenvierecks: [Bild](https://en.wikipedia.org/wiki/File:Cyclic_quadrilateral.svg)\
+Diese Eigenschaft führt allerdings zu Problemen mit den Wänden, die in der Blockwoche verwendet wurden. Diese haben eine Stärke und Krümmung, die gerade groß genug sind, dass der Laserscanner von unglücklichen Positionen aus, diese als Punkte in Form eines 'L' erkennt. Diese werden vom Algorithmus als Sehnenviereck interpretiert, wobei die lange Seite meistens zwischen den definierten min und max-Radien liegt. Daher sind die Parameter `p_min_circle_radius_` und `p_max_circle_radius_` alleine nicht ausreichend, um das Zielobjekt sicher zu identifizieren. Da die fehlerhaften Stellen an den Wänden allerdings immer nur kurz sichtbar sind, haben wir uns dazu entschieden die Sichtzeit für die Objekte zu messen.
 
 Diese Mechanismen gewährleisten eine präzise und beständige Verfolgung des Zielobjekts, indem sie sowohl kurzfristige als auch persistente Hindernisse effektiv verwalten.
 
 ---
 
-### **Obstacle Tracker**
+#### **Obstacle Tracker**
 
 **Dateien:** `obstacle_tracker.h` & `obstacle_tracker.cpp`
 
@@ -135,7 +140,7 @@ Der `obstacle_tracker`-Node ist eine zentrale Komponente zur Erkennung und Verfo
    - **Output:** Veröffentlicht die Liste der verfolgten Hindernisse über das ROS-Topic `detected_obstacles`.
    - **Visualisierung:** Ermöglicht die Darstellung der Hindernisse in RViz.
 
-3. **Interaktion mit dem Exploration Node:**
+3. **Interaktion mit der Exploration Node:**
    - **Empfang von Signalen:** Wartet auf Nachrichten vom Topic `explore_lite_logs`, die das Ende der Explorationsaufgabe signalisieren.
    - **Zielbestimmung:** Bei Empfang einer solchen Nachricht wird die Funktion `publishNavigationGoalMessages(const std_msgs::String::ConstPtr& msg)` aufgerufen.
 
@@ -148,7 +153,7 @@ In der Funktion `publishNavigationGoalMessages` wird die Liste aller verfolgten 
 1. **Auswahl des Zielhindernisses:**
    ```cpp
    // Bestimmung des Hindernisses mit der höchsten "seen_time"
-   if(!tracked_obstacles_.empty()){
+   if (!tracked_obstacles_.empty()) {
        for (auto& obstacle : tracked_obstacles_) {
            if (obstacle.seen_time > latest_seen_time) {
                latest_seen_time = obstacle.seen_time;
@@ -161,7 +166,7 @@ In der Funktion `publishNavigationGoalMessages` wird die Liste aller verfolgten 
 2. **Erstellung und Veröffentlichung der Zielposition:**
    ```cpp
    // Erstellung einer PointStamped-Nachricht mit der globalen Position des Zielhindernisses
-   if(latest_obstacle != nullptr){
+   if (latest_obstacle != nullptr) {
        geometry_msgs::PointStamped point_stamped_msg;
        point_stamped_msg.header.stamp = ros::Time::now();
        point_stamped_msg.header.frame_id = "map";
@@ -183,19 +188,19 @@ Mit der Veröffentlichung des Navigationsziels über das Topic `/docking_node/go
 
 ---
 
-**Zusammenfassung:**
+#### **Zusammenfassung:**
 
-Der *Obstacle Tracker* nutzt einen Kalman-Filter zur präzisen Verfolgung von Hindernissen, verwaltet eine dynamische Liste verfolgter Objekte und bestimmt das Zielobjekt basierend auf der längsten Sichtzeit (`seen_time`). Durch die Veröffentlichung der Zielkoordinaten an den Navigation-Node ermöglicht der Tracker eine effiziente und zuverlässige Zielansprache des Roboters, selbst bei temporärem Sichtverlust von Hindernissen.
+Der *Obstacle Tracker* nutzt einen Kalman-Filter zur präzisen Verfolgung von Hindernissen und verwaltet diese in einer dynamische Liste verfolgter Objekte. Er bestimmt das Zielobjekt basierend auf der längsten Sichtzeit (`seen_time`), um so sicherzustellen, dass kein dem Zielobjekt ähnliches Hindernis fälschlicherweise für das Ziel gehalten wird. Dadurch ist die Zielbestimmung zuverlässig, selbst bei temporärem Sichtverlust. Letzlich sendet der *Obstacle Tracker* die Position des erkannten Zielobjekts an den Navigation-Node.
 
 ---
 
-### **Obstacle Publisher**
+#### **Obstacle Publisher**
 
 **Dateien:** obstacle_publisher.h` & `obstacle_publisher.cpp`
 
-Trotz seines Namens kann der *Obstacle Publisher* ausschließlich virtuelle Hindernisse veröffentlichen, was für unsere Anforderungen nicht relevant war. Ursprünglich war vorgesehen, diese Komponente so anzupassen, dass sie das Zielobjekt erkennt und als Nachricht veröffentlicht. Dabei sollten lediglich potenzielle Ziele gespeichert und alle anderen Hindernisse verworfen werden.
+Trotz seines Namens kann der *Obstacle Publisher* ausschließlich virtuelle Hindernisse veröffentlichen, was für unsere Anforderungen nicht relevant war. Ursprünglich war vorgesehen, diese Komponente so anzupassen, dass in ihr potenzielle Ziele gespeichert werden. Alle anderen Hindernisse sollten verworfen werden. Nach Abschluss der *Exploration - Team A1*, sollte der *Obstacle Publisher* dann das Nav-Goal im Topic `/docking_node/goal_position` publishen.
 
-Da es jedoch aufgrund der Implementierung nicht möglich war, das Zielobjekt eindeutig zu bestimmen, wurde dieser Ansatz verworfen. Stattdessen entschieden wir uns, die gesamte Zielbestimmungslogik direkt in den `obstacle_tracker` zu integrieren, da dort bereits die Verfolgung der Hindernisse implementiert war. Der `obstacle_publisher` wurde nicht weiter angepasst und hatte in dieser Umsetzung keinen weiteren Nutzen.
+Da es jedoch aufgrund der Implementierung so nicht möglich war, das Zielobjekt eindeutig zu bestimmen, wurde dieser Ansatz verworfen. Stattdessen entschieden wir uns, die gesamte Zielbestimmungslogik direkt in den `obstacle_tracker` zu integrieren, da dort bereits die Verfolgung der Hindernisse implementiert war. Der `obstacle_publisher` wurde daher nicht weiter angepasst und hatte in dieser Umsetzung keinen weiteren Nutzen.
 
 **Zusammenfassung:**  
 Aufgrund der Beschränkung auf virtuelle Hindernisse wurde der *Obstacle Publisher* nicht verwendet. Stattdessen wurde die gesamte Zielbestimmungslogik in den `obstacle_tracker`-Node integriert.
@@ -203,8 +208,7 @@ Aufgrund der Beschränkung auf virtuelle Hindernisse wurde der *Obstacle Publish
 ---
 
 ## Einrichtung der Visualisierung in RViz
-
-Zur Parametrierung und Visualisierung wurde das Custom Panel aus dem geklonten Repository verwendet und auf unsere Bedürfnisse angepasst. Die Einrichtung erfolgt wie folgt:
+Zur Parameterisierung und Visualisierung wurde das Custom Panel aus dem geklonten Repository verwendet und RViz auf unsere Bedürfnisse angepasst. Die Einrichtung erfolgt wie folgt:
 
 1. Installation benötigter ROS-Packages:
    ```bash
@@ -224,10 +228,10 @@ Zur Parametrierung und Visualisierung wurde das Custom Panel aus dem geklonten R
 ## Lessons Learned
 
 1. **Anpassungen bestehender ROS-Nodes:**  
-   - Die Integration bestehender Nodes erfordert tiefgehende Anpassungen, insbesondere bei abweichender Hardware.  
+   - Die Integration bestehender Nodes erfordert tiefgehende Anpassungen, insbesondere bei abweichender Hardware.
 
 2. **Effiziente Ressourcennutzung:**  
-   - Alle Nodes laufen auf einem Raspberry Pi 4 und müssen mit der großen Anzahl an ausgetauschten Nachrichten klarkommen, um die Netzwerklast handhabbar zu machen.
+   - Alle Nodes laufen auf einem Raspberry Pi 4 und müssen mit der großen Anzahl an ausgetauschten Nachrichten und einigen ressourcen-intensiven Berechnungen klarkommen. Mit den vorhandenen Ressourcen wurde es stellenweise durchaus eng, und wir mussten uns effizientere Vorgehensweisen überlegen.
 
 3. **Fehler- und Debugging-Strategien:**  
    - Bei Problemen mit der ROS_INFO-Logging-Funktion sind alternative Ansätze (z. B. Nutzung von `ROS_WARN` und `ROS_ERROR`) hilfreich.  
@@ -236,4 +240,4 @@ Zur Parametrierung und Visualisierung wurde das Custom Panel aus dem geklonten R
 
 ## Fazit
 
-Trotz der Herausforderungen konnte eine robuste Objekterkennung mit der eingebauten Hardware realisiert werden. Die gewählten Anpassungen der Nodes ermöglichten die präzise Identifikation und Verfolgung des Gefahrenguts, wodurch der Roboter in der Lage ist, das Fass erfolgreich zu lokalisieren und zu transportieren.
+Trotz der Herausforderungen konnte eine robuste Objekterkennung mit der eingebauten Hardware realisiert werden. Die gewählten Anpassungen der Nodes ermöglichten die präzise Identifikation und Verfolgung des Gefahrenguts, wodurch der Roboter in der Lage ist, das Fass (hier genannt Hindernis/Objekt) erfolgreich zu lokalisieren und zu transportieren.
