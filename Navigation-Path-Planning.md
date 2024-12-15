@@ -40,7 +40,7 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
 
 # **Parametrisierung des NavStacks**
 
-* Als LocalPlanner wird `TebLocalPlannerROS` verwendet
+* Als LocalPlanner wird `TebLocalPlannerROS` aus dem Paket `move_base` verwendet.
 * Innerhalb der `base_local_planner_params.yaml` werden die maximalen Translations- und Rotationsgeschwindigkeiten aus dem Header `parameter.h` übernommen:
 
   ```yaml
