@@ -55,6 +55,7 @@ Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand
         current_dist = min_of_all_scans;
         got_first_scan = true;
     }
+}
 ```
 Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobekt aktualisiert.
 \
