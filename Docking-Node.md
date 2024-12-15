@@ -8,7 +8,7 @@ Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 3. Wenn sich die Orientierung des Roboters zu, Zielobjekt verschlechtert, muss die Rotation wiederholt angepasst werden.
 4. Abschließend wird der Greifer geschlossen und über den `move_base`-Actionserver zum Ursprung der Map navigiert.
 
-Der Docking-Node veröffentlicht und abbonniert dabei die folgenden Topics:
+Der Docking-Node veröffentlicht und abonniert dabei die folgenden Topics:
 
 ```cpp
     ros::Subscriber sub_action = nh.subscribe("/docking_node/start", 5, starter_callback);
