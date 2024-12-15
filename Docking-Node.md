@@ -75,3 +75,36 @@ Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
 ```
 Diese wird durchgeführt, solange die aktuelle Distanz größer als die Zieldistanz ist oder die Ausrichtung zum Ziel noch einen Toleranzwert überschreitet.
 Die verschachtelten `while`-Schleifen korrigieren mit der Prozedur `correct_attitude` und `move_to_barrel` zunächst die Ausrichtung vom EduRob zum Ziel und bewegen den Roboter mit dem Greifer gewandt zum Barrel. Sollte sich während der Anfahrt die Orientierung wieder verschlechtern, wird aus der zweiten inneren Schleife ausgebrochen und die Orientierung korrigiert.
+\
+Ist das Anfahren abgeschlossen, wird der EduRob zunächst gestoppt und eine Nachricht zum Schließen des Greifers veröffentlicht:
+```cpp
+    std_msgs::Float32 grapper_msg;
+    grapper_msg.data = GRIP_CLOSE;
+
+    for(int i = 0; i < RESENDS; i++){
+        pub_gripper.publish(grapper_msg);
+        grab_rate.sleep();
+        ros::spinOnce();
+    }
+```
+Dabei entspricht der Wert `GRIP_CLOSE` einer Stellung von 240 bis 270 Grad. Hierbei besteht ohne Force-Feedback die Gefahr,auf dem EduRob einen Brown-Out zu verursachen, falls der Winkel zu klein gewählt wird.
+
+Über einen `MoveBaseClient` wird der Ursprung der Map als Zielpose für den Navigation-Stack gesetzt, woraufhin der EduRob das Barrel zurück zur Startposition bringt.
+
+```cpp
+    MoveBaseClient ac("move_base", true);
+    //wait for the action server to come up
+    while(!ac.waitForServer(ros::Duration(5.0))){
+      ROS_INFO("Waiting for the move_base action server to come up");
+    }
+    move_base_msgs::MoveBaseGoal goal;
+    //we'll send a goal to the robot to move 1 meter forward
+    goal.target_pose.header.frame_id = "map";
+    goal.target_pose.header.stamp = ros::Time::now();
+    goal.target_pose.pose.position.x = 0.0;
+    goal.target_pose.pose.position.y = 0.0;
+    goal.target_pose.pose.orientation.w = 1.0;
+    ROS_INFO("Sending goal");
+    ac.sendGoal(goal);
+    ac.waitForResult();
+```
