@@ -85,7 +85,7 @@ Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, 
 	- Greifer wurde an der Rückseite angebracht
 - Scan-Baudrate des Dynamixel mithilfe der zweiten Library (https://github.com/maehem/ESP32-Dynamixel) ermittelt: 
 	- 57600 kbit/s
-- Inbetriebnahme des Greifers:
+- Inbetriebnahme des Greifers (unter Zuhilfenahme der ersten Library (https://github.com/ROBOTIS-GIT/Dynamixel2Arduino)):
 	- Anbindung des Greifers an das Board mittels: Dynamixel2Arduino und ESP32-Dynamixel
 	- Testscript zum Ansteuern des Greifers
 	- Tweaken der Velocity und Grad zahlen des Greifers
