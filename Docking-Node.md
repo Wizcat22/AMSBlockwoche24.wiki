@@ -60,7 +60,7 @@ Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt 
 \
 Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
 ```cpp
-while(std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE)){
+while(&& ros::ok() && (std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE))){
         while(std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE) && ros::ok()){
             correct_attitude(pub);
         }
