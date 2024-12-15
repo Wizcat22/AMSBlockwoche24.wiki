@@ -55,7 +55,7 @@ Libraries
 [EduRobSchaltplan.pdf](uploads/35466a144dfe5dda64e208642e1b46d8/EduRobSchaltplan.pdf)
 
 ## Greifer-Ansteuerung
-Der Dynamixel ist im `OP_CURRENT_BASED_POSITION` Modus, d.h. es wird die eine Zielposition vorgegeben und der Greifer versucht diese anzufahren, bis der Haltestrom erreicht wird. Dann hält der Greifer mit dem angegebenen Haltestrom fest. Der maximale Stromverbrauch des Servos wurde begrenzt, um einen Reboot des Edurobs durch einen Brownout zu vermeiden.
+Der Dynamixel ist im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, dass eine Zielposition vorgegeben wird, die der Greifer versucht anzufahren, bis der Haltestrom erreicht wird. Dann hält der Greifer mit dem angegebenen Haltestrom fest. Der maximale Stromverbrauch des Servos wurde begrenzt, um einen Reboot des Edurobs durch einen Brownout zu vermeiden.
 
 **Topics:**
 - `/grabber/angle`: Öffnen/Schließen des Greifers. 
