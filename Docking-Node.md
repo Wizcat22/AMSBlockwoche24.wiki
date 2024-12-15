@@ -56,8 +56,9 @@ void raw_laser_callback(const sensor_msgs::LaserScan::ConstPtr& scan_in){
 }
 ```
 Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand und speichert diesen in `approx_start_dist_barrel`. Ist der Minimalwert in späteren Scans wesentlich höher als `approx_start_dist_barrel`, können diese ignoriert werden, da das Zielobjekt nicht getroffen wurde.
-# Korrektur des Abstandes und Orientierung
 Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobekt aktualisiert.
+# Korrektur des Abstandes und Orientierung
+
 \
 Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
 ```cpp
