@@ -1,12 +1,12 @@
-Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, haben wir uns entschieden einen eigenen Node zu schreiben, welche diese Aufgabe übernimmt.
+Nach der abgeschlossenen Exploration und dem Erkennen des Zielobjektes, muss der EduRob zunächst den Behälter anfahren und in die beiden Zangen des Greifers manövrieren. Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, haben wir uns entschieden einen eigenen Node zu schreiben, welche diese Aufgabe übernimmt.
 
 Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 
-1. Zuerst muss sich der Roboter mit dem Greifarm zu dem Zielobjekt ausrichten
-2. Danach muss sich der Roboter dem Zielobjekt nähern
-3. Wenn sich die Orientierung des Roboters zu dem Zielobjekt verschlechtert muss die Rotation wieder angepasst werden
+1. Zuerst muss sich der Roboter mit dem Greifarm zu dem Zielobjekt ausrichten.
+2. Danach muss sich der Roboter dem Zielobjekt annähern.
+3. Wenn sich die Orientierung des Roboters zu dem Zielobjekt verschlechtert, muss die Rotation wieder angepasst werden
 
-Die Node published und subscribt auf die folgenden Topics:
+Der Docking-Node veröffentlicht und abbonniert dabei die folgenden Topics:
 
 ```cpp
     ros::Subscriber sub_action = nh.subscribe("/docking_node/start", 5, starter_callback);
