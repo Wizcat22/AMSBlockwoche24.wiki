@@ -5,7 +5,7 @@ Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 
 1. Zuerst muss sich der Roboter mit dem Greifer zum Zielobjekt ausrichten.
 2. Danach muss sich der Roboter dem Zielobjekt annähern.
-3. Wenn sich die Orientierung des Roboters zu, Zielobjekt verschlechtert, muss die Rotation wiederholt angepasst werden.
+3. Wenn sich die Orientierung des Roboters zum Zielobjekt verschlechtert, muss die Rotation erneut angepasst werden.
 4. Abschließend wird der Greifer geschlossen und über den `move_base`-Actionserver zum Ursprung der Map navigiert.
 
 Der Docking-Node veröffentlicht und abonniert dabei die folgenden Topics:
@@ -59,8 +59,8 @@ Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand
 Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobjekt aktualisiert.
 # Korrektur des Abstandes und Orientierung
 
-\
-Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
+
+Das Anfahren des Zielobjektes wird in der folgenden `while`-Schleife realisiert:
 ```cpp
     while(ros::ok() && (std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE))){
         while(ros::ok() && std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE)){
