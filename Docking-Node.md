@@ -16,4 +16,44 @@ Der Docking-Node veröffentlicht und abbonniert dabei die folgenden Topics:
     ros::Publisher pub_gripper = nh.advertise<std_msgs::Float32>("grabber/angle", 10);
 ```
 
-* Um das Andocken zu starten, existiert die Prozedur `starter_callback`, welche darauf lauscht, dass unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
+Um das Andocken zu starten, existiert die Prozedur `starter_callback`, welche darauf lauscht, dass unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
+\
+\
+Eintreffende Laserdaten werden im callback `raw_laser_callback` verarbeitet. Dabei wird wie folgt vorgegegangen:
+Zunächst wird eine vordefinierte Anzahl (`NUM_INIT_LOOPS`) von Nachrichten verarbeitet, um die ungefähre Entfernung zum Zielobjekt zu schätzen. Diese Schätzung ist notwendig, um später eintreffende LaserScan-Nachrichten herauszufiltern, die das Zielobjekt überhaupt nicht enthalten.
+```cpp
+void raw_laser_callback(const sensor_msgs::LaserScan::ConstPtr& scan_in){
+    if(current_init_iter < NUM_INIT_LOOPS){
+        float min_of_all_scans = scan_in->ranges[0];
+        for (size_t i = 0; i < scan_in->ranges.size(); ++i) {
+            float range = scan_in->ranges[i];
+            if (range < min_of_all_scans) {
+                min_of_all_scans = range;
+            }
+        }
+        if(min_of_all_scans < approx_start_dist_barrel){
+            approx_start_dist_barrel = min_of_all_scans;
+        }
+        current_init_iter++;
+        return;
+    }
+```
+Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand und speichert diesen in `approx_start_dist_barrel`. Ist der Minimalwert in späteren Scans wesentlich höher als `approx_start_dist_barrel`, können diese ignoriert werden, da das Zielobjekt nicht getroffen wurde.
+\
+\
+```cpp
+    float min_of_all_scans = scan_in->ranges[0];
+    for (size_t i = 0; i < scan_in->ranges.size(); ++i) {
+        float range = scan_in->ranges[i];
+        if (range < min_of_all_scans) {
+            min_of_all_scans = range;
+            current_angle = scan_in->angle_min + i * scan_in->angle_increment;
+        }
+    }
+
+    if(min_of_all_scans < approx_start_dist_barrel + TOLERANCE_TO_BARREL){
+        current_dist = min_of_all_scans;
+        got_first_scan = true;
+    }
+```
+Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobekt aktualisiert.
