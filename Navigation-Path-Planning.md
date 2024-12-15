@@ -153,3 +153,8 @@ Hierbei muss das Topic für die ungefilterten Laserdaten angegeben werden. Um da
 ```cpp
 output_pub_ = nh_.advertise<sensor_msgs::LaserScan>("scan", 1000);
 ```
+# Troubleshooting
+## Performance Probleme
+In Tests ist es zunächst häufig zu Kollisionen mit Wänden und Hindernissen gekommen, obwohl der Hindernisvermeidung eine hohe Priorität zugewiesen wurde. Diese können teilweilse auf die Netzwerklatenz zurückgeführt werden, da der Slam-Algorithmus zu Beginn auf dem Laptop und nicht auf dem Raspberry Pi ausgeführt wurde. Da dies jedoch zu zu späten Updates der Costmaps geführt hat, wurden sämtliche für die Navigation relevanten Nodes ausschließlich auf dem Pi ausgeführt. Ebenfalls wurde die Darstellung von Maps, Trajektorien und LaserScans in Rviz auf dem Laptop deutlich reduziert, da dieser Overhead ebenfalls zu Performance-Einbrüchen führte.
+## lama_ros und Gmapping
+lama_ros bietet die Möglichkeit den Node auf Localization-Only umzustellen, was Performance-Vorteile für die Rückfahrt nach dem Erstellen der Map gehabt hätte. Jedoch erstellt lama_ros die Costmap zu feingranular, als das explore_lite diese Map ohne Anpassungen benutzten könnte. Vorraussetzung ist dabei, dass die Map nur aus Zellen der Werte `EMPTY`, `UNKNOWN` und `LETHAL` besitzt. Gmapping erstellt die Map nach diesem Schema und kann sofort mit explore_lite verwendet werden, bietet allerdings nicht die Möglichkeit, das Mapping auszuschalten.
