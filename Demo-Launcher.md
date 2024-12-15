@@ -1,1 +1,2 @@
-# Blockwoche Startup Launch Script
+# Blockwoche Startup Launch Skript
+Das Skript `demo.launch` aus dem Paket `blockwoche_startup` dient zum Starten der Demonstration. Es beinhaltet den RPLidar-, Rosserial_Server-, Gmapping-, ExploreLite- und den Docking-Node.
