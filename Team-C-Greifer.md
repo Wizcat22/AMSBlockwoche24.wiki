@@ -123,11 +123,11 @@ Der Dynamixel ist im `OP_CURRENT_BASED_POSITION` Modus, d.h. es wird die eine Zi
 	- Inbetriebnahme des Greifers
 	- Interaktion zwischen ROS und dem Greifer
 - Mittwoch:
-	- Force Feedback
+	- Force-Feedback
 	- Dokumentation
 	- Launchfile
 - Donnerstag:
-    - Integrationstest & optimierung
+    - Integrationstest & Optimierung
 - Freitag: 
     - Integrationstest & Bugfixing, Präsentation
 
