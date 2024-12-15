@@ -70,7 +70,7 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
       ]
   ```
 * Als Zieltoleranz (Radius in welchem ein Ziel anerkannt wird) wird 8cm festgelegt: `xy_goal_tolerance=0.08 #(vorher 0.2)`
-* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert -\> Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird.
+* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert. Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird.
 
 ```
 # Optimization Parameters
