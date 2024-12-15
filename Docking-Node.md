@@ -40,7 +40,7 @@ void raw_laser_callback(const sensor_msgs::LaserScan::ConstPtr& scan_in){
 ```
 Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand und speichert diesen in `approx_start_dist_barrel`. Ist der Minimalwert in späteren Scans wesentlich höher als `approx_start_dist_barrel`, können diese ignoriert werden, da das Zielobjekt nicht getroffen wurde.
 \
-\
+
 ```cpp
     float min_of_all_scans = scan_in->ranges[0];
     for (size_t i = 0; i < scan_in->ranges.size(); ++i) {
