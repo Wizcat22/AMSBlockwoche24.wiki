@@ -29,7 +29,7 @@ kinematik = \begin{bmatrix}
 kinematik = \begin{bmatrix} 
     1 & 1 & 1 & 1 \\
     \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} & \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} \\
-    \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{1.0 / (l1 + l2)} &  \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)}
+    \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{\frac{1.0}{l1 + l2}} &  \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)}
    \end{bmatrix} $$
 ```
 # **Parametrisierung des NavStacks**
