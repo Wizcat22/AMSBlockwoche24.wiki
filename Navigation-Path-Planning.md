@@ -78,7 +78,7 @@ no_inner_iterations: 3 #(int, default: 5) Number of actual solver iterations cal
 no_outer_iterations: 2 #(int, default: 4) Each outerloop iteration automatically resizes the trajectory according to the desired temporal resolution dt_ref and invokes the internal optimizer (that performs no_inner_iterations). The total number of solver iterations in each planning cycle is therefore the product of both values.
 ```
 
-* Es werden die Via-Points verwendet, welche von dem Global Plan zur Verfügung gestellt werden.
+* Es werden die Via-Points verwendet, welche vom Global Plan zur Verfügung gestellt werden, um nah an der globalen Trajektorie zu bleiben.
 
   ```
   global_plan_viapoint_sep: 0.1 #(double, default: -0.1 (disabled)) If positive, via-points are extrected from the global plan (path-following mode)
@@ -93,7 +93,7 @@ weight_kinemactics_nh : 3.5
  weight_acc_lim_y: 1.0
 ```
 
-* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz, in welcher die map aktualisiert wird, auf 15Hz gesetzt. Dies entspricht der Frequenz, mit der die Laserdaten aktualisiert werden. Die Frequenz in der die aktualisierten Map-Daten gepublished werden, ist niedriger eingestellt, um weiterhin Rechenzeit einzusparen.
+* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz, mit welcher die map aktualisiert wird, auf 15Hz gesetzt. Dies entspricht der Frequenz, mit der auch die Laserdaten aktualisiert werden. Die Frequenz mit der die aktualisierten Map-Daten gepublished werden, ist niedriger eingestellt, um weiterhin Rechenzeit einzusparen.
 
   ```
     update_frequency: 15.0
