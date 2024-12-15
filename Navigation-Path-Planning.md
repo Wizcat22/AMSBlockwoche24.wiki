@@ -18,7 +18,7 @@
 # **Einrichten des EduRobs**
 Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getestet wie der EduRob auf Kommandos mittels `teleop_twist_keyboard` reagiert und die Odometrie kontrolliert. Dabei fiel auf, dass die Geschwindigkeit in y-Richtung, sowie die Drehgeschwindigkeit um die Hochachse invertiert sind. Dies wird in der Datei `kinematik.cpp` wie folgt angepasst:
 
-In der Matrix `kinematik` werden in der zweiten und dritten Spalte die Vorzeichen getauscht.
+In der Matrix `kinematik`, welche Robotergeschwindigkeiten auf Radgeschwindigkeiten abbildet, werden in der zweiten und dritten Spalte die Vorzeichen getauscht.
 ```math
 kinematik = \begin{bmatrix} 
     1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)} \\
@@ -28,7 +28,7 @@ kinematik = \begin{bmatrix}
    \end{bmatrix}
 ```
 
-In der Matrix `kinematikInv` werden die Vorzeichen der zweiten und dritten Zeile getauscht.
+In der Matrix `kinematikInv`, die Radgeschwindigkeiten auf Robotergeschwindigkeiten abbildet, werden die Vorzeichen der zweiten und dritten Zeile getauscht.
 ```math
 kinematikInv = \begin{bmatrix} 
     1 & 1 & 1 & 1 \\
