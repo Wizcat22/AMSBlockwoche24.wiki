@@ -16,13 +16,20 @@
 
 ---
 # **Einrichten des EduRobs**
-Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getestet wie der EduRob auf Kommandos mittels `teleop_twist_keyboard` reagiert und die Odometrie kontrolliert. Dabei fiel auf, dass die Geschwindigkeit in y-Richtung, sowie die Drehgeschwindigkeit um die Hochachse invertiert sind. Dies wird in der Datei `Edurob.ino` angepasst:
+Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getestet wie der EduRob auf Kommandos mittels `teleop_twist_keyboard` reagiert und die Odometrie kontrolliert. Dabei fiel auf, dass die Geschwindigkeit in y-Richtung, sowie die Drehgeschwindigkeit um die Hochachse invertiert sind. Dies wird in der Datei `kinematik.cpp` wie folgt angepasst:
 ```math
 kinematik = \begin{bmatrix} 
     1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)} \\
     1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
     1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
     1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)}
+   \end{bmatrix} $$
+```
+```math
+kinematik = \begin{bmatrix} 
+    1 & 1 & 1 & 1 \\
+    \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} & \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} \\
+    \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{1.0 / (l1 + l2)} & \color{red}{\textsf{+}} \color{black}{1.0 / (l1 + l2)} &  \color{red}{\textsf{-}}  \color{black}{1.0 / (l1 + l2)}
    \end{bmatrix} $$
 ```
 # **Parametrisierung des NavStacks**
