@@ -7,10 +7,10 @@
 
 **ROS-Pakete:**
 
-* RPLidar ROS for laser data (https://github.com/Slamtec/rplidar_ros)
-* rosserial_server for network communication (https://wiki.ros.org/rosserial_server)
-* iris_lama_ros for localization and map generation (https://github.com/iris-ua/iris_lama_ros)
-* move_base contains local and global planner and computes velocity directives to wheel movement, contains cost maps (https://wiki.ros.org/move_base)
+* RPLidar ROS: ROS Treiber für Laserdaten (https://github.com/Slamtec/rplidar_ros)
+* rosserial_server: Serielle Kommunikation mit dem ESP32 des EduRobs (https://wiki.ros.org/rosserial_server)
+* gmapping: Slam-Node der direkt kompatibel zu ExploreLite ist (https://github.com/iris-ua/iris_lama_ros)
+* move_base: Globaler und lokaler Pfad-Planer inkl. Cost-Maps (https://wiki.ros.org/move_base)
 
 ---
 
