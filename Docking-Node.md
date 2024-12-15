@@ -18,7 +18,7 @@ Der Docking-Node veröffentlicht und abonniert dabei die folgenden Topics:
 ```
 
 Um das Andocken zu starten, existiert die Prozedur `starter_callback`, welche darauf lauscht, dass unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
-\
+
 
 # Filtern der LaserScans
 Eintreffende Laserdaten werden im callback `raw_laser_callback` verarbeitet. Dabei wird wie folgt vorgegegangen:
