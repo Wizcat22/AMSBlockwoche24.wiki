@@ -23,14 +23,14 @@ kinematik = \begin{bmatrix}
     1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
     1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
     1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)}
-   \end{bmatrix} $$
+   \end{bmatrix}
 ```
 ```math
 kinematik = \begin{bmatrix} 
     1 & 1 & 1 & 1 \\
     \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} & \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} \\
     \color{red}{\textsf{-}}  \color{black}{\frac{1}{l1 + l2}} & \color{red}{\textsf{+}} \color{black}{\frac{1}{l1 + l2}} & \color{red}{\textsf{+}} \color{black}{\frac{1}{l1 + l2}} &  \color{red}{\textsf{-}}  \color{black}{\frac{1}{l1 + l2}}
-   \end{bmatrix} $$
+   \end{bmatrix}
 ```
 # **Parametrisierung des NavStacks**
 
