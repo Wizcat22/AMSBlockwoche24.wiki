@@ -1,20 +1,22 @@
 ---
 # Navigation Path Planning
 ---
-# **Teammitglieder:**
+# **Teammitglieder**
 
 * Sebastian Rosewick
 * David Czekalla
 * Alexander Riefel
 
-# **ROS-Pakete:**
+# **ROS-Pakete**
 
-* RPLidar ROS: ROS Treiber für Laserdaten (https://github.com/Slamtec/rplidar_ros)
+* RPLidar ROS: ROS Treiber für den Laserscanner (https://github.com/Slamtec/rplidar_ros)
 * rosserial_server: Serielle Kommunikation mit dem ESP32 des EduRobs (https://wiki.ros.org/rosserial_server)
 * gmapping: Slam-Node der direkt kompatibel zu ExploreLite ist (https://github.com/iris-ua/iris_lama_ros)
 * move_base: Globaler und lokaler Pfad-Planer inkl. Cost-Maps (https://wiki.ros.org/move_base)
 
 ---
+# **Einrichten des EduRobs**
+Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getestet wie der EduRob auf Kommandos mittels `teleop_twist_keyboard` reagiert und die Odometrie kontrolliert. Dabei fiel auf, dass die Geschwindigkeit in y-Richtung, sowie die Drehgeschwindigkeit um die Hochachse invertiert sind.
 
 # **Parametrisierung des NavStacks**
 
