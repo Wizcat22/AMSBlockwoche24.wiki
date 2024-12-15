@@ -1,4 +1,6 @@
 ---
+title: Navigation Path Planning
+---
 **Teammitglieder:**
 
 * Sebastian Rosewick
