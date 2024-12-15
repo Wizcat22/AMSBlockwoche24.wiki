@@ -46,9 +46,10 @@ DXL_TX_PIN = 16; //  TX Pin on the Edurob
 
 ## Libraries
 - https://github.com/ROBOTIS-GIT/Dynamixel2Arduino
-* Treiber für den Dynamixel
+  * Treiber für den Dynamixel
 - https://github.com/maehem/ESP32-Dynamixel
-* Ermöglicht das Ermitteln der Baudrate des Servos. Stellt zudem einen Serial-Port-Handler zur Verfügung. Dieser ist notwendig um dem Dynamixel-Treiber mitzuteilen, welcher der verschiedenen Serial-Ports des ESPs verwendet werden soll.
+  * Ermöglicht das Ermitteln der Baudrate des Servos. Stellt zudem einen Serial-Port-Handler zur Verfügung. Dieser ist notwendig um dem Dynamixel-Treiber 
+    mitzuteilen, welcher der verschiedenen Serial-Ports des ESPs verwendet werden soll.
 
 
 ## Edurob Schaltplan
