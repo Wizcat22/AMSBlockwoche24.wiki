@@ -89,7 +89,7 @@ Ist das Anfahren abgeschlossen, wird der EduRob zunächst gestoppt und eine Nach
 ```
 Dabei entspricht der Wert `GRIP_CLOSE` einer Stellung von 240 bis 270 Grad. Hierbei besteht ohne Force-Feedback die Gefahr,auf dem EduRob einen Brown-Out zu verursachen, falls der Winkel zu klein gewählt wird.
 
-Über einen `MoveBaseClient` wird der Ursprung der Map als Zielpose für den Navigation-Stack gesetzt, woraufhin der EduRob das Barrel zurück zur Startposition bringt.
+Über einen `MoveBaseClient` wird der Ursprung der Map als Zielpose für den Navigation-Stack gesetzt, woraufhin der EduRob das Barrel zurück zur Startposition bringt und über das Greifer-Topic absetzt.
 
 ```cpp
     MoveBaseClient ac("move_base", true);
