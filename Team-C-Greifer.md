@@ -43,11 +43,13 @@ DXL_RX_PIN = 15; //  RX Pin on the Edurob
 DXL_TX_PIN = 16; //  TX Pin on the Edurob
 ```
 
-==TODO== Zusammenspiel zwischen den Libraries
 
-Libraries
+## Libraries
 - https://github.com/ROBOTIS-GIT/Dynamixel2Arduino
+* Treiber für den Dynamixel
 - https://github.com/maehem/ESP32-Dynamixel
+* Ermöglicht das Ermitteln der Baudrate des Servos. Stellt zudem einen Serial-Port-Handler zur Verfügung. Dieser ist notwendig um dem Dynamixel-Treiber mitzuteilen, welcher der verschiedenen Serial-Ports des ESPs verwendet werden soll.
+
 
 ## Edurob Schaltplan
 
@@ -83,10 +85,10 @@ Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, 
 	- USB-C Port von Greifer verdeckt
 	- Die Räder und das komplette Gehäuse mussten ab
 	- Greifer wurde an der Rückseite angebracht
-- Scan-Baudrate des Dynamixel mithilfe der zweiten Library (https://github.com/maehem/ESP32-Dynamixel) ermittelt: 
+- Scan-Baudrate des Dynamixel ermittelt: 
 	- 57600 kbit/s
-- Inbetriebnahme des Greifers (unter Zuhilfenahme der ersten Library (https://github.com/ROBOTIS-GIT/Dynamixel2Arduino)):
-	- Anbindung des Greifers an das Board mittels: Dynamixel2Arduino und ESP32-Dynamixel
+- Inbetriebnahme des Greifers:
+	- Anbindung des Greifers an das Board mittels der Dynamixel2Arduino und ESP32-Dynamixel Libraries
 	- Testscript zum Ansteuern des Greifers
 	- Tweaken der Velocity und Grad zahlen des Greifers
 - Interaktion zwischen ROS und dem Greifer:
