@@ -57,3 +57,15 @@ Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand
     }
 ```
 Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobekt aktualisiert.
+\
+Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
+```cpp
+while(std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE)){
+        while(std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE) && ros::ok()){
+            correct_attitude(pub);
+        }
+        while((std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_angle) - M_PI) < DEG_TO_RAD(ANGLE_TOLERANCE) ) && ros::ok()){
+            move_to_barrel(pub);
+        }
+    }
+```
