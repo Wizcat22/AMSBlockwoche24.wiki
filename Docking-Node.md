@@ -1,4 +1,4 @@
-Nachdem sich der Roboter dem Zielobjekt (dem Fass) nah genug genähert hat, muss der Roboter eine Folge von kontrollierten Schritten durchführen, um sich zum Fass zu orientieren und dieses zu greifen. Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, haben wir uns entschieden einen eigenen Node zu schreiben, welche diese Aufgabe übernimmt: **Die Docking-Node** 
+Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, haben wir uns entschieden einen eigenen Node zu schreiben, welche diese Aufgabe übernimmt.
 
 Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 
