@@ -33,7 +33,7 @@ Szenarien:
 
 Kernstück des Greifers ist ein [Dynamixel XL330-M288-T](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/), dieser kann im Gegensatz zu herkömmlichen Modellbau-Servos die eigene Position zurückmelden und den eigenen Stromverbrauch messen. Dadurch können auch Objekte mit unterschiedlichem Durchmesser gegriffen werden, denn sobald der Motor das Objekt fest umschließt, steigt der Haltestrom.
 
-Der Greifer wird über zwei Schrauben mit dem Edurob verbunden und der Stecker wird auf der Platine des Edurobs eingesteckt. Auf der Platine des Edurobs ist die notwendige Hardware vorhanden, um das Voll-Duplex-Protokoll von UART auf das Halb-Duplex-Protokoll des Dynamixels zu konvertieren.
+Der Greifer wird mithilfe von zwei Schrauben am Edurob befestigt und der Stecker auf der Platine des Edurobs eingesteckt. Auf der Platine des Edurobs ist die notwendige Hardware vorhanden, um das Voll-Duplex-Protokoll von UART auf das Halb-Duplex-Protokoll des Dynamixels zu konvertieren.
 
 ```
 DXL_ID = 11; // ID of the Dynamixel, can be changed by Firmware
