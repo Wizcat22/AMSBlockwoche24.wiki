@@ -35,8 +35,9 @@ kinematikInv = \begin{bmatrix}
     \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} & \color{red}{\textsf{-}}  \color{black}{1} & \color{red}{\textsf{+}}  \color{black}{1} \\
     \color{red}{\textsf{-}}  \color{black}{\frac{1}{l1 + l2}} & \color{red}{\textsf{+}} \color{black}{\frac{1}{l1 + l2}} & \color{red}{\textsf{+}} \color{black}{\frac{1}{l1 + l2}} &  \color{red}{\textsf{-}}  \color{black}{\frac{1}{l1 + l2}}
    \end{bmatrix}
-Nun fuhr und drehte sich der EduRob in die gesetzte Richtung. Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschrieben, welche den EduRob 1,5m vorwärts fahren lässt. Mit einem Maßband wurde die tatsächlich gefahrene Distanz gemessen. Dabei zeigte sich eine Differenz von 41cm. Nachdem auch eine Kontrolle der eingetragenen Radradien keine Verbesserung brachte, wurde der Radradius in `parameter.h` mit einem Korrekturfaktor von `(109/150.0)` angepasst, woraufhin sich die angezeigten Odometriewerte hinreichend gut verbesserten. Eine mögliche Ursache für die Differenz kann die Untersetzung durch die Motorengetriebe sein. 
 ```
+Nun fuhr und drehte sich der EduRob in die gesetzte Richtung. Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschrieben, welche den EduRob 1,5m vorwärts fahren lässt. Mit einem Maßband wurde die tatsächlich gefahrene Distanz gemessen. Dabei zeigte sich eine Differenz von 41cm. Nachdem auch eine Kontrolle der eingetragenen Radradien keine Verbesserung brachte, wurde der Radradius in `parameter.h` mit einem Korrekturfaktor von `(109/150.0)` angepasst, woraufhin sich die angezeigten Odometriewerte hinreichend gut verbesserten. Eine mögliche Ursache für die Differenz kann die Untersetzung durch die Motorengetriebe sein. 
+
 # **Parametrisierung des NavStacks**
 
 * Als LocalPlanner wird `TebLocalPlannerROS` verwendet
