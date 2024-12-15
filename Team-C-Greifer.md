@@ -136,7 +136,7 @@ Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, 
 Die Software ist so konfiguriert, dass sie den Servo automatisch resettet, sobald im Statusregister ein Fehler gesetzt wird. Sollte das Problem trotzdem noch auftreten, muss das System einmal komplett Stromlos geschaltet werden (USB-Kabel ab und Akku raus).
 
 ### Die LED am Dynamixel leuchtet gar nicht
-Die LED sitzt an der Unterseite und ist bei Tageslicht schwer zu erkennen. Wenn sie definitiv nicht leuchtet, überprüfe einmal, ob die richtige Firmware geflasht ist und ob die Verbindung zwischen Edurob-Platine und Servo in Ordnung ist. Denn die Firmware sollte, sobald sie mit dem Dynamixel kommunizieren kann, die LED einschalten.
+Die LED sitzt an der Unterseite und ist bei Tageslicht schwer zu erkennen. Wenn sie definitiv nicht leuchtet, muss überprüft werden, ob die richtige Firmware geflasht wurde und ob die Verbindung zwischen Edurob-Platine und Servo in Ordnung ist. Denn die Firmware sollte, sobald sie mit dem Dynamixel kommunizieren kann, die LED einschalten.
 
 ### Der Servo reagiert nicht auf Topics
 1. Überprüfen, dass der Servo nicht blinkt
