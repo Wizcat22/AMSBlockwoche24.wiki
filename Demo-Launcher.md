@@ -4,3 +4,5 @@ Nach dem Ausführen des Skripts beginnt der EduRob mit der Exploration der Umgeb
 \
 \
 Da die Ereigniskette noch nicht eigenständig alle folgenden Schritte startet, ist es notwendig, nach der vollständigen Exploration in Rviz ein 2D-NavGoal in der Nähe des Barrels zu setzen. Der Punkt muss so gewählt werden, dass das Barrel das Objekt ist, welches am nächsten zum EduRob liegt. Der EduRob navigiert daraufhin selbstständig zum gesetzten Zielpunkt. Über `rostopic pub /docking_node/start std_msgs/Bool 'data: true'` wird anschließend der Docking Node gestartet, welcher das Barrel anfährt, greift und abschließend zum Ursprung des Map-Koordinatensystems fährt und das Objekt absetzt.
+
+# Ausblick/ToDos
