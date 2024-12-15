@@ -18,7 +18,7 @@ title: Team C – Greifer
 ## Zielsetzung
 Das Ziel dieses Teilprojekts ist es, den Grabber so zu entwickeln und zu konfigurieren, dass er das bereitgestellte Fass zuverlässig greifen und sicher festhalten kann. Dieses Ziel soll durch eine Kombination aus präziser Positionsregelung, angepasster Griffkraft und Force-Feedback-Funktionalität erreicht werden.
 
-Tests für die Sicherstellung der Funktionalität des Grabbers
+## Tests für die Sicherstellung der Funktionalität des Grabbers
 Szenarien:
 1. Das Fass wurde in den Greifarm gelegt und es wurden verschiedene Positionen angesteuert.
     - Grabber erreicht eine Position, die das Fass umgreift
