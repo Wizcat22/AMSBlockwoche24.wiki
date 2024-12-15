@@ -64,11 +64,11 @@ while(std::fabs(current_dist) > DIST_TO_BARREL_M || std::fabs(std::fabs(current_
         while(std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE) && ros::ok()){
             correct_attitude(pub);
         }
-        while((std::fabs(current_dist) > DIST_TO_BARREL_M || 
-               std::fabs(std::fabs(current_angle) - M_PI) < DEG_TO_RAD(ANGLE_TOLERANCE) ) 
-               && ros::ok())
-        {
+        while(std::fabs(current_dist) > DIST_TO_BARREL_M && ros::ok()){
             move_to_barrel(pub);
+            if(std::fabs(std::fabs(current_angle) - M_PI) > DEG_TO_RAD(ANGLE_TOLERANCE)){
+                break;
+            }
         }
     }
 ```
