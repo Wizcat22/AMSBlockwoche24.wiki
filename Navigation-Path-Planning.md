@@ -18,10 +18,10 @@
 # **Einrichten des EduRobs**
 Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getestet wie der EduRob auf Kommandos mittels `teleop_twist_keyboard` reagiert und die Odometrie kontrolliert. Dabei fiel auf, dass die Geschwindigkeit in y-Richtung, sowie die Drehgeschwindigkeit um die Hochachse invertiert sind. Dies wird in der Datei `Edurob.ino` angepasst:
 ```math
-\begin{bmatrix} 
-    1 & 1 & (l1 + l2) \\
-   1 & -1 & -(l1 + l2) \\
-   1 & -1 & (l1 + l2) \\
+kinematik = \begin{bmatrix} 
+    1 & \color{red}{-}1 & \color{red}{-}(l1 + l2) \\
+   1 & \color{red}{+}1 & \color{red}{+}(l1 + l2) \\
+   1 & \color{red}{+}1 & \color{red}{-}(l1 + l2)
    \end{bmatrix} $$
 ```
 # **Parametrisierung des NavStacks**
