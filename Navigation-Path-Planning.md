@@ -20,8 +20,9 @@ Bevor der Navigation-Stack installiert und eingerichtet werden kann, wurde getes
 ```math
 kinematik = \begin{bmatrix} 
     1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)} \\
-   1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
-   1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)}
+    1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
+    1 & \color{red}{\textsf{-}} \color{black}{1} & \color{red}{\textsf{+}} \color{black}{(l1 + l2)} \\
+    1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)}
    \end{bmatrix} $$
 ```
 # **Parametrisierung des NavStacks**
