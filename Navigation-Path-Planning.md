@@ -27,7 +27,7 @@ kinematik = \begin{bmatrix}
     1 & \color{red}{\textsf{+}} \color{black}{1} & \color{red}{\textsf{-}} \color{black}{(l1 + l2)}
    \end{bmatrix}
 ```
-\\
+\newline
 In der Matrix `kinematikInv`, die Radgeschwindigkeiten auf Robotergeschwindigkeiten abbildet, werden die Vorzeichen der zweiten und dritten Zeile getauscht.
 ```math
 kinematikInv = \begin{bmatrix} 
