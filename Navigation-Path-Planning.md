@@ -1,13 +1,13 @@
 ---
 # Navigation Path Planning
 ---
-**Teammitglieder:**
+# **Teammitglieder:**
 
 * Sebastian Rosewick
 * David Czekalla
 * Alexander Riefel
 
-**ROS-Pakete:**
+# **ROS-Pakete:**
 
 * RPLidar ROS: ROS Treiber für Laserdaten (https://github.com/Slamtec/rplidar_ros)
 * rosserial_server: Serielle Kommunikation mit dem ESP32 des EduRobs (https://wiki.ros.org/rosserial_server)
@@ -16,7 +16,7 @@
 
 ---
 
-**Parametrisierung des NavStacks**
+# **Parametrisierung des NavStacks**
 
 * Als LocalPlanner wird `TebLocalPlannerROS` verwendet
 * Innerhalb der `base_local_planner_params.yaml` werden die maximalen Fahr- und Rotationsgeschwindigkeiten aus der `parameter.h` aus dem Edurob übernommen
@@ -51,7 +51,7 @@
 * Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert -\> Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird
 
 ```
-#Optimization Parameters
+# Optimization Parameters
 no_inner_iterations: 3 #(int, default: 5) Number of actual solver iterations called in each outerloop iteration. See param no_outer_iterations.
 no_outer_iterations: 2 #(int, default: 4) Each outerloop iteration automatically resizes the trajectory according to the desired temporal resolution dt_ref and invokes the internal optimizer (that performs no_inner_iterations). The total number of solver iterations in each planning cycle is therefore the product of both values.
 ```
@@ -100,7 +100,7 @@ weight_kinemactics_nh : 3.5
 
 ---
 
-**Umsetzung des Laser Filters**
+# **Umsetzung des Laser Filters**
 
 Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen zwei verschiedene Laser-Scan Topics zu publishen. Um das umzusetzen haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach gewissen Schemas zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngleFilter, welche die Laserdaten innerhalb eines angegebenen Winkels herausfiltert. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
 
