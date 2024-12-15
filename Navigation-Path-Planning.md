@@ -41,7 +41,7 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
 # **Parametrisierung des NavStacks**
 
 * Als LocalPlanner wird `TebLocalPlannerROS` verwendet
-* Innerhalb der `base_local_planner_params.yaml` werden die maximalen Fahr- und Rotationsgeschwindigkeiten aus der `parameter.h` aus dem Edurob übernommen
+* Innerhalb der `base_local_planner_params.yaml` werden die maximalen Translations- und Rotationsgeschwindigkeiten aus dem Header `parameter.h` übernommen:
 
   ```yaml
   acc_lim_x: 0.7 #(double, default: 0.5) Maximum translational acceleration of the robot in meters/sec^2
@@ -69,8 +69,8 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
         [0.15, -0.105]
       ]
   ```
-* Als Zieltoleranz (Radius in welcher ein Ziel anerkannt wird) wird 8cm festgelegt: `xy_goal_tolerance=0.08 #(vorher 0.2)`
-* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert -\> Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird
+* Als Zieltoleranz (Radius in welchem ein Ziel anerkannt wird) wird 8cm festgelegt: `xy_goal_tolerance=0.08 #(vorher 0.2)`
+* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert -\> Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird.
 
 ```
 # Optimization Parameters
@@ -78,12 +78,12 @@ no_inner_iterations: 3 #(int, default: 5) Number of actual solver iterations cal
 no_outer_iterations: 2 #(int, default: 4) Each outerloop iteration automatically resizes the trajectory according to the desired temporal resolution dt_ref and invokes the internal optimizer (that performs no_inner_iterations). The total number of solver iterations in each planning cycle is therefore the product of both values.
 ```
 
-* Es werden die Via-Points verwendet, welche von dem Global Plan zur Verfügung gestellt werden
+* Es werden die Via-Points verwendet, welche von dem Global Plan zur Verfügung gestellt werden.
 
   ```
   global_plan_viapoint_sep: 0.1 #(double, default: -0.1 (disabled)) If positive, via-points are extrected from the global plan (path-following mode)
   ```
-* Das Strafing durch die holonomen Fahreigenschaften kann ebenfalls konfiguriert werden. Mit dem folgenden Parameter werden nicht-holonome Fahrmanöver, also die die einem Roboter mit Diff-Drive entsprechen, gewichtet. Dadurch wird verhindert, dass der EduRob längere Strecken seitwärts zurücklegt, da hier mehr Schlupf auftritt.
+* Das Strafing durch die holonomen Fahreigenschaften kann ebenfalls konfiguriert werden. Mit dem folgenden Parameter werden nicht-holonome Fahrmanöver (entsprechend eines Diff-Drive Roboters) gewichtet. Dadurch wird verhindert, dass der EduRob längere Strecken seitwärts zurücklegt, da hier mehr Schlupf auftritt.
 
 ```
 weight_kinemactics_nh : 3.5
@@ -93,20 +93,20 @@ weight_kinemactics_nh : 3.5
  weight_acc_lim_y: 1.0
 ```
 
-* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz in welcher die map aktualisiert wird auf 15Hz gesetzt. Diese entspricht der Frequenz der Laserdaten, welche aktualisiert werden. Die Frequenz in der die aktualisierten Map-Daten gepublished werden ist niedriger eingestellt, um Rechenzeit einzusparen.
+* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz, in welcher die map aktualisiert wird, auf 15Hz gesetzt. Dies entspricht der Frequenz, mit der die Laserdaten aktualisiert werden. Die Frequenz in der die aktualisierten Map-Daten gepublished werden, ist niedriger eingestellt, um weiterhin Rechenzeit einzusparen.
 
   ```
     update_frequency: 15.0
     publish_frequency: 5.0
   ```
-* Die Maße der erzeugenden Map sollen ungefähr in der Größenordnung des Raumes, in welcher die Simulation durchgeführt wird. 14x14 Meter und Zellen mit 10cm Seitenlängen
+* Die Maße der erzeugten Map sollen ungefähr in der Größenordnung des Raumes, in welcher die Simulation durchgeführt wird, liegen. Dafür wird die Map auf 14x14 Meter und eine Zellengröße von 10cm Seitenlänge gesetzt.
 
   ```
     width: 14.0
     height: 14.0
     resolution: 0.1
   ```
-* Um Hindernisse herum wird auch ein Inflation-Radius gesetzt, welcher die Kosten für den Roboter erhöht wenn dieser nah an Hindernisse heranfährt. Für die globale Costmap wird dieser Radius auf 10cm gesetzt. Für die lokale Costmap wird dieser Radius auf 8cm gesetzt, um dem Roboter etwas mehr Freiraum zu geben wenn dieser aufgrund des Local-Planners den Kurs (Trajectory) ändern möchte. Deshalb ist auch der `cost_scaling_factor` ist ebenfalls geringer für die local_costmap.
+* Um Hindernisse herum wird ebenfalls ein Inflation-Radius gesetzt, welcher die Kosten für den Roboter erhöht, wenn dieser nah an Hindernisse heranfährt. Für die globale Costmap wird dieser Radius auf 10cm gesetzt. Für die lokale Costmap wird dieser Radius auf 8cm gesetzt, um dem Roboter etwas mehr Freiraum zu geben, wenn dieser aufgrund des Local-Planners den Kurs (Trajectory) ändern möchte. Deshalb ist auch der `cost_scaling_factor` ebenfalls geringer für die local_costmap.
 
   ```
   #global_costmap_params.yaml
@@ -124,7 +124,7 @@ weight_kinemactics_nh : 3.5
 
 # **Umsetzung des Laser Filters**
 
-Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen zwei verschiedene Laser-Scan Topics zu publishen. Um das umzusetzen haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach gewissen Schemas zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngleFilter, welche die Laserdaten innerhalb eines angegebenen Winkels herausfiltert. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
+Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen, zwei verschiedene Laser-Scan Topics zu publishen. Um dies umzusetzen, haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach bestimmten Kriterien zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngularBoundsFilter, welcher die Laserdaten auf einen angegebenen Winkelbereich beschrängt. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
 
 ```
 scan_filter_chain:
@@ -135,20 +135,20 @@ scan_filter_chain:
     upper_angle:  2.915 
 ```
 
-Hier bei wurde der Standardwert von -1.57 und 1.57 auf -2.915 und 2.915 angehoben, wodurch ein 26 Grad großer Winkel hinter dem Roboter entsteht, in welchem die Laserdaten ignoriert werden, wodurch das Ziel nicht als Hindernis erkannt wird.
+Hierbei wurde der Standardwert von -1.57 und 1.57 auf -2.915 und 2.915 angehoben, wodurch ein 26 Grad großer Winkel hinter dem Roboter entsteht, in welchem die Laserdaten ignoriert werden, wodurch das Fass nicht als Hindernis erkannt wird.
 
 Es werden zwei Ros-Topics für die Laserdaten verwendet:
 
 1. _/raw_scan_ für die ungefilterten Laserdaten, welche vom rp_lidar gepublished wird
 2. _/scan_ für die gefilterten Laserdaten, welche vom Laser Filter gepublished werden
 
-Damit diese Topic richtig von dem Laserfilter erkannt werden mussten folgende Statements innerhalb der **_scan_to_scan_filter_chain.cpp_** angepasst werden. Innerhalb des Listenkonstruktors der ScanToScanFilterChain-Klasse folgende Subscription angepasst werden:
+Damit diese Topics richtig von dem Laserfilter erkannt werden, mussten folgende Statements innerhalb von **_scan_to_scan_filter_chain.cpp_** angepasst werden. Innerhalb des Listenkonstruktors der ScanToScanFilterChain-Klasse musste folgende Subscription angepasst werden:
 
 ```
 scan_sub_(nh_, "raw_scan", 50)
 ```
 
-Hierbei muss das Topic für die ungefilterten Laserdaten angegeben werden. Um dann die gefilterten Laserdaten auszugeben muss auch innerhalb des Konstruktors angegeben werden unter welchem Topic-Namen die gefilterten Laserdaten gepublished werden.
+Hierbei muss das Topic für die ungefilterten Laserdaten angegeben werden. Um dann die gefilterten Laserdaten auszugeben, muss auch innerhalb des Konstruktors angegeben werden unter welchem Topic-Namen die gefilterten Laserdaten gepublished werden.
 
 ```cpp
 output_pub_ = nh_.advertise<sensor_msgs::LaserScan>("scan", 1000);
