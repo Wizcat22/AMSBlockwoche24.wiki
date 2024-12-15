@@ -37,7 +37,7 @@ kinematikInv = \begin{bmatrix}
    \end{bmatrix}
 ```
 \
-Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschrieben, welche den EduRob 1,5m vorwärts fahren lässt. Mit einem Maßband wurde die tatsächlich gefahrene Distanz gemessen. Dabei zeigte sich eine Differenz von ~41cm. Nachdem auch eine Kontrolle der eingetragenen Radradien keine Verbesserung brachte, wurde der Radradius in `parameter.h` mit einem Korrekturfaktor von `109/150.0` angepasst, woraufhin sich die angezeigten Odometriewerte ausreichend gut verbesserten. Eine mögliche Ursache für die Differenz kann die Untersetzung durch die Motorengetriebe sein. 
+Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschrieben, welche den EduRob 1,5m vorwärts fahren lässt. Mit einem Maßband wurde die tatsächlich gefahrene Distanz gemessen. Dabei zeigte sich eine Differenz von ~41cm. Nachdem auch eine Kontrolle der eingetragenen Radradien keine Verbesserung brachte, wurde der Radradius in `parameter.h` mit einem Korrekturfaktor von `109/150.0` angepasst, woraufhin sich die angezeigten Odometriewerte ausreichend gut verbesserten. Eine mögliche Ursache für die Ungenauigkeiten kann in der Untersetzung durch die Motorengetriebe liegen.
 
 # **Parametrisierung des NavStacks**
 
