@@ -110,5 +110,6 @@ Dabei entspricht der Wert `GRIP_CLOSE` einer Stellung von 240 bis 270 Grad. Hier
 ```
 
 # Offene ToDos
-In der Callback-Funktion `barrel_pose_callback` ist eine unvollständige Implementierung des Anfahrens des Zielobjektes zu finden. Wird vom Detection-Node eine Nachrichten unter dem Topic `/docking_node/goal_position` veröffentlicht, berechnet dieses Callback eine Pose, welche 30cm entfernt vom erkannten Ziel in Richtung des EduRob liegt.
+In der Callback-Funktion `barrel_pose_callback` ist eine unvollständige Implementierung des Anfahrens des Zielobjektes zu finden. Wird vom Detection-Node eine Nachrichten unter dem Topic `/docking_node/goal_position` veröffentlicht, berechnet dieses Callback eine Pose, welche 30cm entfernt vom erkannten Ziel in Richtung des EduRob liegt. Diese wird anschließend mittels des `move_base`-Nodes angefahren.
+\ 
 Eine weitere Idee war es, die erkannte Position an den Service `make_plan` des `move_base`-Nodes zu übergeben und auf eine `nav_msgs/Path.msg`-Nachricht zu warten. Diese Nachricht erhält ein Array von Posen auf der Trajektorie zum Ziel. Dieses Array kann interativ durchlaufen werden und die Pose in 30cm Entfernung zum Ziel gefunden werden. Diese wird anschließend dem `move_base`-Actionserver übergeben und der EduRob steuert die nächste Umgebung des Zielobjektes an. Im Vergleich zum ersten Ansatz wäre hier auch garantiert, dass dieser Punkt frei und unverdeckt zum Ziel ist.
