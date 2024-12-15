@@ -1,3 +1,4 @@
+# Anfahren des Zielpunktes
 Nach der abgeschlossenen Exploration und dem Erkennen des Zielobjektes, muss der EduRob zunächst den Behälter anfahren und in die beiden Zangen des Greifers manövrieren. Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, wurde für diese Aufgabe ein eigener Node geschrieben.
 
 Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
@@ -19,6 +20,7 @@ Der Docking-Node veröffentlicht und abbonniert dabei die folgenden Topics:
 Um das Andocken zu starten, existiert die Prozedur `starter_callback`, welche darauf lauscht, dass unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
 \
 \
+# Filtern der LaserScans
 Eintreffende Laserdaten werden im callback `raw_laser_callback` verarbeitet. Dabei wird wie folgt vorgegegangen:
 Zunächst wird eine vordefinierte Anzahl (`NUM_INIT_LOOPS`) von Nachrichten verarbeitet, um die ungefähre Entfernung zum Zielobjekt zu schätzen. Diese Schätzung ist notwendig, um später eintreffende LaserScan-Nachrichten herauszufiltern, die das Zielobjekt überhaupt nicht enthalten.
 ```cpp
@@ -57,6 +59,7 @@ Die erste if-Abzweigung bestimmt aus den LaserScan-Daten einen minimalen Abstand
     }
 }
 ```
+# Korrektur des Abstandes und Orientierung
 Anschließend wird aus der eintreffenden LaserScan-Message das Minimum bestimmt und falls dieses abzgl. einer Toleranz kleiner als der initial geschätze Abstand ist, der aktuelle Abstand zum Zielobekt aktualisiert.
 \
 Das Anfahren des Zielobejktes wird in der folgenden `while`-Schleife realisiert:
@@ -89,6 +92,7 @@ Ist das Anfahren abgeschlossen, wird der EduRob zunächst gestoppt und eine Nach
 ```
 Dabei entspricht der Wert `GRIP_CLOSE` einer Stellung von 240 bis 270 Grad. Hierbei besteht ohne Force-Feedback die Gefahr,auf dem EduRob einen Brown-Out zu verursachen, falls der Winkel zu klein gewählt wird.
 
+# MoveBase-Actionserver
 Über einen `MoveBaseClient` wird der Ursprung der Map als Zielpose für den Navigation-Stack gesetzt, woraufhin der EduRob das Barrel zurück zur Startposition bringt und über das Greifer-Topic absetzt.
 
 ```cpp
