@@ -17,7 +17,7 @@ Der Docking-Node veröffentlicht und abonniert dabei die folgenden Topics:
     ros::Publisher pub_gripper = nh.advertise<std_msgs::Float32>("grabber/angle", 10);
 ```
 
-Das Andocken wird über die Callback-Funktion `starter_callback` gestartet, welche darauf lauscht, dass unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
+Das Andocken wird über die Callback-Funktion `starter_callback` gestartet, welche ausgeführt wird, sobald unter dem Topic `/docking_node/start` der Boolean-Wert `true` veröffentlicht wird.
 
 
 # Filtern der LaserScans
