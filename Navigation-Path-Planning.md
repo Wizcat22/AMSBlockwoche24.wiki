@@ -70,20 +70,19 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
       ]
   ```
 * Als Zieltoleranz (Radius in welchem ein Ziel anerkannt wird) wird 8cm festgelegt: `xy_goal_tolerance=0.08 #(vorher 0.2)`
-* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen während der Navigation von den Standardwerten reduziert. Jede Outer-Iteration hat den Effekt, dass der generierte Pfad angepasst wird.
-
+* Um Rechenzeit einzusparen wird die Anzahl der aufgerufenen Iterationen des Trajektorien-Optimierers während der Navigation von den Standardwerten herabgesetzt.
 ```
 # Optimization Parameters
 no_inner_iterations: 3 #(int, default: 5) Number of actual solver iterations called in each outerloop iteration. See param no_outer_iterations.
 no_outer_iterations: 2 #(int, default: 4) Each outerloop iteration automatically resizes the trajectory according to the desired temporal resolution dt_ref and invokes the internal optimizer (that performs no_inner_iterations). The total number of solver iterations in each planning cycle is therefore the product of both values.
 ```
 
-* Es werden die Via-Points verwendet, welche vom Global Plan zur Verfügung gestellt werden, um nah an der globalen Trajektorie zu bleiben.
+* Für die lokale Pfadplanung werden die Via-Points verwendet, welche vom Global-Planner zur Verfügung gestellt werden, um nah an der globalen Trajektorie zu bleiben.
 
   ```
   global_plan_viapoint_sep: 0.1 #(double, default: -0.1 (disabled)) If positive, via-points are extrected from the global plan (path-following mode)
   ```
-* Das Strafing durch die holonomen Fahreigenschaften kann ebenfalls konfiguriert werden. Mit dem folgenden Parameter werden nicht-holonome Fahrmanöver (entsprechend eines Diff-Drive Roboters) gewichtet. Dadurch wird verhindert, dass der EduRob längere Strecken seitwärts zurücklegt, da hier mehr Schlupf auftritt.
+* Das Strafing durch die holonomen Fahreigenschaften kann ebenfalls konfiguriert werden. Mit dem folgenden Parameter werden nicht-holonome Fahrmanöver (entsprechend eines Diff-Drive Roboters) gewichtet. Dadurch wird verhindert, dass der EduRob längere Strecken seitwärts zurücklegt, da hier mehr Schlupf auftritt. Trotzdem muss der Wert niedrig genug gewählt werden, sodass in engen Passagen auf holonome Bewegungen zurückgegriffen wird.
 
 ```
 weight_kinemactics_nh : 3.5
@@ -93,20 +92,20 @@ weight_kinemactics_nh : 3.5
  weight_acc_lim_y: 1.0
 ```
 
-* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz, mit welcher die map aktualisiert wird, auf 15Hz gesetzt. Dies entspricht der Frequenz, mit der auch die Laserdaten aktualisiert werden. Die Frequenz mit der die aktualisierten Map-Daten gepublished werden, ist niedriger eingestellt, um weiterhin Rechenzeit einzusparen.
+* Innerhalb der Costmap-Parameter für die Local und Global Costmap (`local_costmap_params.yaml` und `global_costmap_params.yaml`) wird die Frequenz, mit welcher die map aktualisiert wird, auf 15Hz gesetzt. Dies entspricht ebenfalls der Frequenz, mit der die Laserdaten vom RPLidar-Node veröffentlicht werden. Die Frequenz mit der die aktualisierten Map-Daten für die Visualisierung gepublished werden, ist niedriger eingestellt, um weiterhin Rechenzeit einzusparen.
 
   ```
     update_frequency: 15.0
     publish_frequency: 5.0
   ```
-* Die Maße der erzeugten Map sollen ungefähr in der Größenordnung des Raumes, in welcher die Simulation durchgeführt wird, liegen. Dafür wird die Map auf 14x14 Meter und eine Zellengröße von 10cm Seitenlänge gesetzt.
+* Die Maße der erzeugten Map sollten ungefähr in der Größenordnung des Raumes, in welcher die Navigation durchgeführt wird, liegen. Dafür wird die Map auf 14x14 Meter und eine Zellengröße von 10cm Seitenlänge gesetzt.
 
   ```
     width: 14.0
     height: 14.0
     resolution: 0.1
   ```
-* Um Hindernisse herum wird ebenfalls ein Inflation-Radius gesetzt, welcher die Kosten für den Roboter erhöht, wenn dieser nah an Hindernisse heranfährt. Für die globale Costmap wird dieser Radius auf 10cm gesetzt. Für die lokale Costmap wird dieser Radius auf 8cm gesetzt, um dem Roboter etwas mehr Freiraum zu geben, wenn dieser aufgrund des Local-Planners den Kurs (Trajectory) ändern möchte. Deshalb ist auch der `cost_scaling_factor` ebenfalls geringer für die local_costmap.
+* Um Hindernisse wird ebenfalls ein Inflation-Radius gesetzt, welcher die Kosten für den Roboter erhöht, wenn dieser nah an Hindernisse heranfährt. Für die globale Costmap wird dieser Radius auf 10cm gesetzt. Für die lokale Costmap wird dieser Radius auf 8cm gesetzt, um dem Roboter etwas mehr Freiraum zu geben, wenn dieser aufgrund des Local-Planners den Kurs ändern möchte. Deshalb ist der `cost_scaling_factor` ebenfalls geringer für die local_costmap.
 
   ```
   #global_costmap_params.yaml
