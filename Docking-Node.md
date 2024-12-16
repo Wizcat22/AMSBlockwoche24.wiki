@@ -6,7 +6,7 @@ Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 1. Zuerst muss sich der Roboter mit dem Greifer zum Zielobjekt ausrichten.
 2. Danach muss sich der Roboter dem Zielobjekt annähern.
 3. Wenn sich die Orientierung des Roboters zum Zielobjekt verschlechtert, muss die Rotation erneut angepasst werden.
-4. Abschließend wird der Greifer geschlossen und über den `move_base`-Actionserver zum Ursprung der Map navigiert.
+4. Abschließend wird der Greifer geschlossen und der Roboter über den `move_base`-Actionserver zum Ursprung der Map navigiert.
 
 Der Docking-Node veröffentlicht und abonniert dabei die folgenden Topics:
 
