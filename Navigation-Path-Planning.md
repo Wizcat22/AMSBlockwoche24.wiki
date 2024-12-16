@@ -123,7 +123,7 @@ weight_kinemactics_nh : 3.5
 
 # **Umsetzung des Laser Filters**
 
-Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen, zwei verschiedene Laser-Scan Topics zu publishen. Um dies umzusetzen, haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach bestimmten Kriterien zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngularBoundsFilter, welcher die Laserdaten auf einen angegebenen Winkelbereich beschrängt. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
+Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen, zwei verschiedene Laser-Scan Topics zu publishen. Um dies umzusetzen, haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach bestimmten Kriterien zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngularBoundsFilter, welcher die Laserdaten auf einen angegebenen Winkelbereich beschränkt. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
 
 ```
 scan_filter_chain:
