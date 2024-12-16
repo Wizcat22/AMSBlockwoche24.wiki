@@ -75,7 +75,7 @@ Das Anfahren des Zielobjektes wird in der folgenden `while`-Schleife realisiert:
     }
 ```
 Diese wird durchgeführt, solange die aktuelle Distanz größer als die Zieldistanz ist oder die Ausrichtung zum Ziel noch einen Toleranzwert überschreitet.
-Die verschachtelten `while`-Schleifen korrigieren mit der Prozedur `correct_attitude` und `move_to_barrel` zunächst die Ausrichtung vom EduRob zum Ziel und bewegen den Roboter mit dem Greifer gewandt zum Barrel. Sollte sich während der Anfahrt die Orientierung wieder verschlechtern, wird aus der zweiten inneren Schleife ausgebrochen und die Orientierung korrigiert.
+Die verschachtelten `while`-Schleifen korrigieren mit der Prozedur `correct_attitude` und `move_to_barrel` zunächst die Ausrichtung vom EduRob zum Ziel und bewegen den Roboter mit dem Greifer gewandt zum Barrel. Sollte sich während der Anfahrt die Orientierung wieder verschlechtern, wird aus der zweiten inneren Schleife ausgebrochen und die Orientierung erneut korrigiert bis sie unter der Fehlertoleranz liegt.
 \
 Ist das Anfahren abgeschlossen, wird der EduRob zunächst gestoppt und eine Nachricht zum Schließen des Greifers veröffentlicht:
 ```cpp
