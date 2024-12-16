@@ -20,7 +20,6 @@ Mit den ROS-Paketen lässt sich aus den Laserscan-Daten eine 2D-Karte der Umgebu
 ```
 roslaunch rplidar_ros rplidar_a1.launch
 
-rosrun iris_lama_ros slam2d_ros scan_topic:=/laser/scan (nicht getestet)
 rosrun gmapping slam_gmapping scan:=/laser/scan
 ```
 
@@ -46,9 +45,9 @@ Für die Visualisierung der Karte kommt **RViz** zum Einsatz. In RViz lassen sic
 
 # Speicherung der Karte
 
-Für die Speicherung der Karte kann die ROS-Node **map_server** benutzt werden. Dabei wird ein ".yaml" und ".pgm" File in einem Ordner abgelegt, nachdem die Karte vollständig erkundet wurde. In der yaml Datei sind Parameter gespeichert, in der PGM Datei ist die Karte als Bild gespeichert.
+Für die Speicherung der Karte wird die ROS-Node **map_server** benutzt. Dabei wird je eine ".yaml" und ".pgm" Datei in einem Ordner abgelegt. In der yaml Datei sind Parameter gespeichert, in der PGM Datei ist die Karte als Bild gespeichert. Damit Map-Daten abgespeichert werden können, darf die SLAM-Node noch nicht beendet worden sein, da dies die Map sofort zurücksetzt.
 
-`rosrun map_server map_saver -f ~catkin_ws/src/explore/my_map`
+`rosrun map_server map_saver -f ~catkin_ws/src/explore/maps`
 
 # Änderungen am Code
 ## explore_lite Paket
@@ -74,7 +73,7 @@ void Explore::stop()
   log_pub_.publish(msg);
 }
 ```
-Diese gibt eine Nachricht aus, sobald die Map komplett erstellt worden ist. Dafür mussten noch [Zeile 53](https://git.inf.fh-dortmund.de/01/mocha005/ams-bw-ws2425/-/blob/main/catkin_ws/src/explore_lite/src/explore.cpp?ref_type=heads#L53) und [83](https://git.inf.fh-dortmund.de/01/mocha005/ams-bw-ws2425/-/blob/main/catkin_ws/src/explore_lite/src/explore.cpp?ref_type=heads#L83) hinzugefügt werden, um den Publisher zu initialisieren:
+Diese gibt eine Nachricht aus, sobald die Map komplett erkundet worden ist, d.h. wenn keine weiteren Marker/Frontiers mehr vorhanden sind. Dafür mussten noch [Zeile 53](https://git.inf.fh-dortmund.de/01/mocha005/ams-bw-ws2425/-/blob/main/catkin_ws/src/explore_lite/src/explore.cpp?ref_type=heads#L53) und [83](https://git.inf.fh-dortmund.de/01/mocha005/ams-bw-ws2425/-/blob/main/catkin_ws/src/explore_lite/src/explore.cpp?ref_type=heads#L83) hinzugefügt werden, um den Publisher zu initialisieren:
 ```
 namespace explore
 {
