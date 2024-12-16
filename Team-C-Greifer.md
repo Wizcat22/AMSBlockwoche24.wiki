@@ -2,9 +2,6 @@
 title: Team C – Greifer
 ---
 
-
-
-
 # AMS Greifarm Dokumentation
 
 ### Mitglieder: 
@@ -29,33 +26,12 @@ Szenarien:
     -  Keine Überlastungen der Stromversorgung beim Edurob während des Tests festgestellt. 
 
 ## Greifer
-~~FOTO VOM GREIFER~~
-
 Kernstück des Greifers ist ein [Dynamixel XL330-M288-T](https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/), dieser kann im Gegensatz zu herkömmlichen Modellbau-Servos die eigene Position zurückmelden und den eigenen Stromverbrauch messen. Dadurch können auch Objekte mit unterschiedlichem Durchmesser gegriffen werden, denn sobald der Motor das Objekt fest umschließt, steigt der Haltestrom.
 
 Der Greifer wird mithilfe von zwei Schrauben am Edurob befestigt und der Stecker auf der Platine des Edurobs eingesteckt. Auf der Platine des Edurobs ist die notwendige Hardware vorhanden, um das Voll-Duplex-Protokoll von UART auf das Halb-Duplex-Protokoll des Dynamixels zu konvertieren.
 
-```
-DXL_ID = 11; // ID of the Dynamixel, can be changed by Firmware
-DXL_VERSION = 2.0 // Dynamixel Protocol Version
-DXL_DIR_PIN = 3; //  DIR Pin on the Edurob
-DXL_RX_PIN = 15; //  RX Pin on the Edurob
-DXL_TX_PIN = 16; //  TX Pin on the Edurob
-```
+![Photo of the Edurob, with the 3d printed gripper attached to the back of the four wheeled robot. The claws of the gripper are about to grab an orange barrel. 🦞✂️](https://github.com/user-attachments/assets/fb15a098-08e6-411f-8883-8dfbbb334a8c)
 
-
-## Libraries
-- https://github.com/ROBOTIS-GIT/Dynamixel2Arduino
-  * Treiber für den Dynamixel
-- https://github.com/maehem/ESP32-Dynamixel
-  * Ermöglicht das Ermitteln der Baudrate des Servos. Stellt zudem einen Serial-Port-Handler zur Verfügung. Dieser ist notwendig um dem Dynamixel-Treiber 
-    mitzuteilen, welcher der verschiedenen Serial-Ports des ESPs verwendet werden soll.
-
-
-## Edurob Schaltplan
-
-[Gripper_Blockwoche.STEP](uploads/41fcb566dfa6baf89199bc0af9c0cc01/Gripper_Blockwoche.STEP)
-[EduRobSchaltplan.pdf](uploads/35466a144dfe5dda64e208642e1b46d8/EduRobSchaltplan.pdf)
 
 ## Greifer-Ansteuerung
 Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, dass eine Zielposition vorgegeben wird, die der Greifer versucht anzufahren, bis der Haltestrom erreicht wird. Dann hält der Greifer mit dem angegebenen Haltestrom fest. Der maximale Stromverbrauch des Servos wurde begrenzt, um einen Reboot des Edurobs durch einen Brownout zu vermeiden.
@@ -70,6 +46,69 @@ Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, 
 | Greifer Haltestrom (`GoalCurrent`) | 600 mA      |
 | Maximaler Strom (`CURRENT_LIMIT`)  | 1200 mA     |
 
+
+## Libraries
+Zusätzlich zu den Abhängigkeiten der Edurob Firmware für ROS 1 werden die folgenden Bibliotheken benötigt, um den Greifer anzusteuern:
+
+- https://github.com/ROBOTIS-GIT/Dynamixel2Arduino
+  * Treiber für den Dynamixel
+- https://github.com/maehem/ESP32-Dynamixel
+  * Ermöglicht das Ermitteln der Baudrate des Servos. Stellt zudem einen Serial-Port-Handler zur Verfügung. Dieser ist notwendig um dem Dynamixel Treiber mitzuteilen, welcher der verschiedenen Serial-Ports des ESPs verwendet werden soll.
+
+Das folgende Minimalbeispiel stellt eine Verbindung zwischen dem Edurob und dem Dynamixel Servo her:
+```c++
+#include <Dynamixel2Arduino.h>
+#include "ESP32SerialPortHandler.cpp"
+
+#define DXL_SERIAL   Serial1
+constexpr uint16_t DXL_BAUD_RATE = 57600; // Baud rate, can be changed by Firmware
+DXL_VERSION = 2.0 // Dynamixel Protocol Version
+DXL_ID = 11; // ID of the Dynamixel, can be changed by Firmware
+DXL_DIR_PIN = 3; //  DIR Pin on the Edurob
+DXL_RX_PIN = 15; //  RX Pin on the Edurob
+DXL_TX_PIN = 16; //  TX Pin on the Edurob
+
+Dynamixel2Arduino dxl;
+ESP32SerialPortHandler esp_dxl_port(DXL_SERIAL, DXL_RX_PIN, DXL_TX_PIN, DXL_DIR_PIN);
+
+void initDynamixel()
+{
+    // Set custom port handler
+    dxl.setPort(esp_dxl_port);
+}
+```
+
+Der vollständige Quellcode kann im [Fork der Edurob Firmware](https://github.com/Wizcat22/AMSBlockwoche24/blob/main/Edurob/src/Grabber.cpp) eingesehen werden.
+
+
+## Edurob Schaltplan
+CAD-Modell des Edurob Greifers mit dem Dynamixel Servo:
+[Gripper_Blockwoche.STEP](uploads/41fcb566dfa6baf89199bc0af9c0cc01/Gripper_Blockwoche.STEP)
+
+Schaltplan des Edurobs, die Ansteuerung für den Dynamixel befindet sich auf Seite 5:
+[EduRobSchaltplan.pdf](uploads/35466a144dfe5dda64e208642e1b46d8/EduRobSchaltplan.pdf)
+
+## Troubleshooting
+### Die LED am Dynamixel Blinkt rot
+Die Software ist so konfiguriert, dass sie den Servo automatisch resettet, sobald im Statusregister ein Fehler gesetzt wird. Sollte das Problem trotzdem noch auftreten, muss das System einmal komplett Stromlos geschaltet werden (USB-Kabel ab und Akku raus).
+
+### Die LED am Dynamixel leuchtet gar nicht
+Die LED sitzt an der Unterseite und ist bei Tageslicht schwer zu erkennen. Wenn sie definitiv nicht leuchtet, muss überprüft werden, ob die richtige Firmware geflasht wurde und ob die Verbindung zwischen Edurob-Platine und Servo in Ordnung ist. Denn die Firmware sollte, sobald sie mit dem Dynamixel kommunizieren kann, die LED einschalten.
+
+### Der Servo reagiert nicht auf Topics
+1. Überprüfen, dass der Servo nicht blinkt
+2. Überprüfen, dass das USB-Kabel eingesteckt ist und `rosserial` läuft
+
+```bash
+ls /dev/ttyACM*
+rosrun rosserial_server serial_node _port:=/dev/ttyACM0 _baud:=115200
+rostopic list
+```
+
+Wenn das Topic weiterhin nicht gelistet wird, sollte die Firmware neu geflashed werden.
+
+### Der ESP kann nicht geflasht werden
+Lösung: Boot halten, dann Reset drücken → ESP in Programmiermodus booten
 
 ---
 
@@ -133,27 +172,3 @@ Der Dynamixel befindet sich im `OP_CURRENT_BASED_POSITION` Modus. Das bedeutet, 
     - Integrationstest & Optimierung
 - Freitag: 
     - Integrationstest & Bugfixing, Präsentation
-
-## Troubleshooting
-### Die LED am Dynamixel Blinkt rot
-Die Software ist so konfiguriert, dass sie den Servo automatisch resettet, sobald im Statusregister ein Fehler gesetzt wird. Sollte das Problem trotzdem noch auftreten, muss das System einmal komplett Stromlos geschaltet werden (USB-Kabel ab und Akku raus).
-
-### Die LED am Dynamixel leuchtet gar nicht
-Die LED sitzt an der Unterseite und ist bei Tageslicht schwer zu erkennen. Wenn sie definitiv nicht leuchtet, muss überprüft werden, ob die richtige Firmware geflasht wurde und ob die Verbindung zwischen Edurob-Platine und Servo in Ordnung ist. Denn die Firmware sollte, sobald sie mit dem Dynamixel kommunizieren kann, die LED einschalten.
-
-### Der Servo reagiert nicht auf Topics
-1. Überprüfen, dass der Servo nicht blinkt
-2. Überprüfen, dass das USB-Kabel eingesteckt ist und `rosserial` läuft
-
-```bash
-ls /dev/ttyACM*
-rosrun rosserial_server serial_node _port:=/dev/ttyACM0 _baud:=115200
-rostopic list
-```
-
-Wenn das Topic weiterhin nicht gelistet wird, sollte die Firmware neu geflashed werden.
-
-### Der ESP kann nicht geflasht werden
-Lösung: Boot halten, dann Reset drücken → ESP in Programmiermodus booten
-
-### 
