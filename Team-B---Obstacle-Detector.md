@@ -196,7 +196,7 @@ Der *Obstacle Tracker* nutzt einen Kalman-Filter zur präzisen Verfolgung von Hi
 
 #### **Obstacle Publisher**
 
-**Dateien:** obstacle_publisher.h` & `obstacle_publisher.cpp`
+**Dateien:** `obstacle_publisher.h` & `obstacle_publisher.cpp`
 
 Trotz seines Namens kann der *Obstacle Publisher* ausschließlich virtuelle Hindernisse veröffentlichen, was für unsere Anforderungen nicht relevant war. Ursprünglich war vorgesehen, diese Komponente so anzupassen, dass in ihr potenzielle Ziele gespeichert werden. Alle anderen Hindernisse sollten verworfen werden. Nach Abschluss der *Exploration - Team A1*, sollte der *Obstacle Publisher* dann das Nav-Goal im Topic `/docking_node/goal_position` publishen.
 
