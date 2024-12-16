@@ -22,7 +22,7 @@ Das Andocken wird über die Callback-Funktion `starter_callback` gestartet, welc
 
 # Filtern der LaserScans
 Eintreffende Laserdaten werden im callback `raw_laser_callback` verarbeitet. Dabei wird wie folgt vorgegegangen:
-Zunächst wird eine vordefinierte Anzahl (`NUM_INIT_LOOPS`) von Nachrichten verarbeitet, um die ungefähre Entfernung zum Zielobjekt zu schätzen. Diese Schätzung ist notwendig, um später eintreffende LaserScan-Nachrichten herauszufiltern, die das Zielobjekt überhaupt nicht enthalten.
+Zunächst wird eine vordefinierte Anzahl (`NUM_INIT_LOOPS`) von Nachrichten ausgewertet, um die ungefähre Entfernung zum Zielobjekt zu schätzen. Diese Schätzung ist notwendig, um nachfolgende LaserScan-Nachrichten herauszufiltern, die das Zielobjekt überhaupt nicht enthalten.
 ```cpp
 void raw_laser_callback(const sensor_msgs::LaserScan::ConstPtr& scan_in){
     if(current_init_iter < NUM_INIT_LOOPS){
