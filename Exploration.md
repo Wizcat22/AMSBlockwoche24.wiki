@@ -1,11 +1,7 @@
----
-title: Exploration
----
 # Teammitglieder
 - Dennis Drögehoff
 - Kevin Drögehoff
 - Aydin Seven
-
 
 # ROS-Pakete
 
