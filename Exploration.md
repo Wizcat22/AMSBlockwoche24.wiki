@@ -15,7 +15,7 @@
 Für die Erzeugung der Umgebungskarte wird der Laser Scanner RPLIDAR A1 benötigt, der Laserdaten bereitstellt. Die Laserdaten werden unter dem ROS-Topic [/laser/scan](https://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html) zur Verfügung gestellt.
 
 Als SLAM-Algorithmus kann **gmapping** als ROS-Node verwendet werden. **iris-lama** ist ohne Änderungen im Paket nicht nutzbar, da es mehr Daten zur Verfügung stellt als explore-lite nutzen kann. Beide SLAM Pakete erwarten `/scan` als Laserdaten-Topic, daher muss dort ein Remapping erfolgen. Iris-Lama hat dies im Code festgelegt, daher muss dort der Code ebenfalls bearbeitet werden. \
-Mit den ROS-Paketen lässt sich aus den Laserscan-Daten eine 2D-Karte der Umgebung erstellen. Neben der Kartenerstellung ist auch die Lokalisierung des Roboters innerhalb der Karte möglich. In gmapping ist jedoch nur beides zusammen möglich, d.h. man muss für Lokalisierung **ohne Kartenerstellung** ein anderes Paket nutzen.
+Mit den ROS-Paketen lässt sich aus den Laserscan-Daten eine 2D-Karte der Umgebung erstellen. Neben der Kartenerstellung ist auch die Lokalisierung des Roboters innerhalb der Karte möglich. In gmapping ist jedoch nur beides zusammen möglich, d.h. man muss für Lokalisierung **ohne Kartenerstellung** ein anderes Paket nutzen, z.B. [AMCL](https://wiki.ros.org/amcl).
 
 ```
 roslaunch rplidar_ros rplidar_a1.launch
