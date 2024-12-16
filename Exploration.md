@@ -10,7 +10,7 @@
 - [explore_lite](https://wiki.ros.org/explore_lite) für automatische Kartenerkundung
 - [map_server](https://wiki.ros.org/map_server) für Kartenspeicherung
 
-# Erzeugung der Umgebungskarte
+## Erzeugung der Umgebungskarte
 
 Für die Erzeugung der Umgebungskarte wird der Laser Scanner RPLIDAR A1 benötigt, der Laserdaten bereitstellt. Die Laserdaten werden unter dem ROS-Topic [/laser/scan](https://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html) zur Verfügung gestellt.
 
@@ -23,7 +23,7 @@ roslaunch rplidar_ros rplidar_a1.launch
 rosrun gmapping slam_gmapping scan:=/laser/scan
 ```
 
-# Autonome Erkundung der Umgebung
+## Autonome Erkundung der Umgebung
 
 Für die autonome Erkundung der unbekannten Umgebung kann die ROS-Node **explore-lite** eingesetzt werden. Hierbei wird die Karte benutzt, um freie Bereiche zu identifizieren, welche als ["frontiers"](https://docs.ros.org/en/api/visualization_msgs/html/msg/MarkerArray.html) bezeichnet werden. Diese werden mit Hilfe von Navigationszielen (markers) per `move_base` angesteuert.
 
@@ -37,13 +37,13 @@ Für die autonome Erkundung der unbekannten Umgebung kann die ROS-Node **explore
     <node pkg="explore" type="save_post_shutdown.py" name="save_post_shutdown" output="screen"/>
 </launch>
 ```
-# Visualisierung der Karte
+## Visualisierung der Karte
 
 Für die Visualisierung der Karte kommt **RViz** zum Einsatz. In RViz lassen sich die Topics `LaserScan`, `Map` und `MarkerArray` hinzufügen, um die Erstellung der Karte zu beobachten.
 
 `rosrun rviz rviz`
 
-# Speicherung der Karte
+## Speicherung der Karte
 
 Für die Speicherung der Karte wird die ROS-Node **map_server** benutzt. Dabei wird je eine ".yaml" und ".pgm" Datei in einem Ordner abgelegt. In der yaml Datei sind Parameter gespeichert, in der PGM Datei ist die Karte als Bild gespeichert. Damit Map-Daten abgespeichert werden können, darf die SLAM-Node noch nicht beendet worden sein, da dies die Map sofort zurücksetzt.
 
