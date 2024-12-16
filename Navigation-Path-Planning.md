@@ -123,7 +123,7 @@ weight_kinemactics_nh : 3.5
 
 # **Umsetzung des Laser Filters**
 
-Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen, zwei verschiedene Laser-Scan Topics zu publishen. Um dies umzusetzen, haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach bestimmten Kriterien zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngularBoundsFilter, welcher die Laserdaten auf einen angegebenen Winkelbereich beschränkt. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radians) und der entsprechende Typ des Filters angegeben werden.
+Bei der Navigation besteht die Problematik, dass das Zielobjekt (das Fass) auch als Hindernis erkannt wird. Um das zu verhindern haben wir beschlossen, zwei verschiedene Laser-Scan Topics zu publishen. Um dies umzusetzen, haben wir das _laser_filters_ Ros-Package verwendet. Dieses Package bietet die Funktionalität [sensor_msgs/LaserScan](http://docs.ros.org/en/api/sensor_msgs/html/msg/LaserScan.html)-Nachrichten nach bestimmten Kriterien zu filtern. Beispielsweise existieren BoxFilter, PolygonFilter oder AngleFilter. Wir verwenden für die Filterung einen AngularBoundsFilter, welcher die Laserdaten auf einen angegebenen Winkelbereich beschränkt. Für diesen Filter kann in der angle_filter_example.yaml ein maximaler und minimaler Winkel (in Radiant) und der entsprechende Typ des Filters angegeben werden.
 
 ```
 scan_filter_chain:
@@ -134,26 +134,26 @@ scan_filter_chain:
     upper_angle:  2.915 
 ```
 
-Hierbei wurde der Standardwert von -1.57 und 1.57 auf -2.915 und 2.915 angehoben, wodurch ein 26 Grad großer Winkel hinter dem Roboter entsteht, in welchem die Laserdaten ignoriert werden, wodurch das Fass nicht als Hindernis erkannt wird.
+Hierbei wurde der Standardwert von -1.57 und 1.57 auf -2.915 und 2.915 angehoben, wodurch ein 26 Grad großer Winkel hinter dem Roboter ausgeschnitten wird.
 
 Es werden zwei Ros-Topics für die Laserdaten verwendet:
 
-1. _/raw_scan_ für die ungefilterten Laserdaten, welche vom rp_lidar gepublished wird
-2. _/scan_ für die gefilterten Laserdaten, welche vom Laser Filter gepublished werden
+1. _/raw_scan_ für die ungefilterten Laserdaten, welche vom rp_lidar gepublished werden.
+2. _/scan_ für die gefilterten Laserdaten, welche vom Laser Filter gepublished werden.
 
-Damit diese Topics richtig von dem Laserfilter erkannt werden, mussten folgende Statements innerhalb von **_scan_to_scan_filter_chain.cpp_** angepasst werden. Innerhalb des Listenkonstruktors der ScanToScanFilterChain-Klasse musste folgende Subscription angepasst werden:
+Damit diese Topics richtig vom Laserfilter erkannt werden, mussten folgende Statements innerhalb von **_scan_to_scan_filter_chain.cpp_** angepasst werden. Innerhalb des Listenkonstruktors der ScanToScanFilterChain-Klasse musste folgende Subscription angepasst werden:
 
 ```
 scan_sub_(nh_, "raw_scan", 50)
 ```
 
-Hierbei muss das Topic für die ungefilterten Laserdaten angegeben werden. Um dann die gefilterten Laserdaten auszugeben, muss auch innerhalb des Konstruktors angegeben werden unter welchem Topic-Namen die gefilterten Laserdaten gepublished werden.
+Hierbei muss das Topic für die ungefilterten Laserdaten angegeben werden. Um dann die gefilterten Laserdaten auszugeben, muss auch innerhalb des Konstruktors hinterlegt werden unter welchem Topic-Namen die gefilterten Laserdaten gepublished werden.
 
 ```cpp
 output_pub_ = nh_.advertise<sensor_msgs::LaserScan>("scan", 1000);
 ```
 # Troubleshooting
 ## Performance Probleme
-In Tests ist es zunächst häufig zu Kollisionen mit Wänden und Hindernissen gekommen, obwohl der Hindernisvermeidung eine hohe Priorität zugewiesen wurde. Diese können teilweilse auf die Netzwerklatenz zurückgeführt werden, da der Slam-Algorithmus zu Beginn auf dem Laptop und nicht auf dem Raspberry Pi ausgeführt wurde. Da dies jedoch zu zu späten Updates der Costmaps geführt hat, wurden sämtliche für die Navigation relevanten Nodes ausschließlich auf dem Pi ausgeführt. Ebenfalls wurde die Darstellung von Maps, Trajektorien und LaserScans in Rviz auf dem Laptop deutlich reduziert, da dieser Overhead ebenfalls zu Performance-Einbrüchen führte.
+In Tests ist es zunächst häufig zu Kollisionen mit Wänden und Hindernissen gekommen, obwohl der Hindernisvermeidung eine hohe Priorität zugewiesen wurde. Diese können teilweilse auf die Netzwerklatenz zurückgeführt werden, da der Slam-Algorithmus zu Beginn auf dem Laptop und nicht auf dem Raspberry Pi ausgeführt wurde. Da dies jedoch zu zu späten Updates der Costmaps geführt hat, wurden sämtliche für die Navigation relevanten Nodes ausschließlich auf dem Raspberry Pi ausgeführt. Ebenfalls wurde die Darstellung von Maps, Trajektorien und LaserScans in Rviz auf dem Laptop deutlich reduziert, da dieser Overhead ebenfalls zu Performance-Einbrüchen führte.
 ## lama_ros und Gmapping
 lama_ros bietet die Möglichkeit den Node auf Localization-Only umzustellen, was Performance-Vorteile für die Rückfahrt nach dem Erstellen der Map gehabt hätte. Jedoch erstellt lama_ros die Costmap zu feingranular, als das explore_lite diese Map ohne Anpassungen benutzten könnte. Vorraussetzung ist dabei, dass die Map nur aus Zellen der Werte `EMPTY`, `UNKNOWN` und `LETHAL` besteht. Gmapping erstellt die Map nach diesem Schema und kann sofort mit explore_lite verwendet werden, bietet allerdings nicht die Möglichkeit, das Mapping auszuschalten.
