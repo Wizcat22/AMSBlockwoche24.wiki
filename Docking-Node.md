@@ -95,17 +95,18 @@ Dabei entspricht der Wert `GRIP_CLOSE` einer Stellung von 240 bis 270 Grad. Hier
 
 ```cpp
     MoveBaseClient ac("move_base", true);
-    //wait for the action server to come up
+
     while(!ac.waitForServer(ros::Duration(5.0))){
       ROS_INFO("Waiting for the move_base action server to come up");
     }
+
     move_base_msgs::MoveBaseGoal goal;
-    //we'll send a goal to the robot to move 1 meter forward
     goal.target_pose.header.frame_id = "map";
     goal.target_pose.header.stamp = ros::Time::now();
     goal.target_pose.pose.position.x = 0.0;
     goal.target_pose.pose.position.y = 0.0;
     goal.target_pose.pose.orientation.w = 1.0;
+
     ROS_INFO("Sending goal");
     ac.sendGoal(goal);
     ac.waitForResult();
