@@ -51,7 +51,7 @@ Als nächstes wurde in der Usercode-Sektion in `EduRob.ino` eine Prozedur geschr
   max_vel_x_backwards: 0.2 #(double, default: 0.2) Maximum absolute translational velocity of the robot while driving backwards in meters/sec. See optimization parameter weight_kinematics_forward_drive
   max_vel_theta: 1.5 #(double, default: 0.3) Maximum angular velocity of the robot in radians/sec
   ```
-* Der Footprint berücksichtigt den angebrachten Greifarm (innerhalb der `base_local_planner_params.yaml` und `costmap_common_params.yaml`
+* Der Footprint berücksichtigt den angebrachten Greifarm (innerhalb der `base_local_planner_params.yaml` und `costmap_common_params.yaml`)
 
   ```
   #(neu)
