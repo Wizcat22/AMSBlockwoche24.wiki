@@ -1,5 +1,5 @@
 # Anfahren des Zielpunktes
-Nach der abgeschlossenen Exploration und dem Erkennen des Zielobjektes, muss der EduRob zunächst den Behälter anfahren und in die beiden Zangen des Greifers manövrieren. Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, wurde für diese Aufgabe ein eigener Node geschrieben.
+Nach der abgeschlossenen Exploration und dem Erkennen des Zielobjektes muss der EduRob zunächst den Behälter anfahren und in die beiden Zangen des Greifers manövrieren. Da die Anfahrt über den Navstack für diesen Zweck zu unpräzise ist, wurde für diese Aufgabe ein eigener Node geschrieben.
 
 Das Anfahren an das Zielobjekt erfolgt in mehreren Schritten:
 
